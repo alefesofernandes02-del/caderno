@@ -6,7 +6,10 @@
    ===================================================================== */
 
 /* ---------- CONFIGURAÇÃO ---------- */
-const CLIENT_ID = 'COLE_AQUI_SEU_CLIENT_ID.apps.googleusercontent.com';
+// Um ID para testes no computador (localhost) e outro para o site publicado (GitHub Pages)
+const CLIENT_ID = /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
+  ? '818968470372-7g3he2dl3pffh57u09pkcm023f80ihle.apps.googleusercontent.com'
+  : '818968470372-mht720rfd5h4feu4a8i87onuj4j99klh.apps.googleusercontent.com';
 const DRIVE_FOLDER = 'Meu_Caderno_Digital';
 const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file';
 const PDFJS_WORKER = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
