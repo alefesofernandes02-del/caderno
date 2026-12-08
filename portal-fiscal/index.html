@@ -6,37 +6,70 @@
   <title>Curadoria Fiscal</title>
   <style>
     body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:#0b2242;color:#f5f7fa}
-    .wrap{max-width:980px;margin:0 auto;padding:20px 16px 96px}
-    h1{margin:0 0 6px;font-size:22px}
+    .wrap{max-width:1040px;margin:0 auto;padding:20px 16px 104px}
+    h1{margin:0 0 4px;font-size:22px}
     h1 span{color:#f4c430}
-    .sub{font-size:13px;color:#cbd5e1;margin-bottom:14px}
-    .bar,.status{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-    button{border:0;border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer;background:#163866;color:#f5f7fa}
+    .sub{font-size:13px;color:#cbd5e1;margin-bottom:12px}
+    .row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+    button,a.lnk{border:0;border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer;background:#163866;color:#f5f7fa;text-decoration:none;font-size:13px}
     button.on{background:#f4c430;color:#0b2242}
     button:disabled{opacity:.45;cursor:not-allowed}
     .pill{font-size:12px;padding:4px 9px;border-radius:999px;background:#13345e}
     .ok{color:#86efac}.bad{color:#fca5a5}
-    .grid{display:grid;gap:12px}
-    .card{background:#f5f7fa;color:#0f172a;border-radius:14px;padding:14px;display:grid;gap:6px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+    .card{background:#f5f7fa;color:#0f172a;border-radius:14px;padding:14px;display:grid;gap:8px}
     .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px;color:#334155}
     .selo{padding:2px 8px;border-radius:999px;font-weight:800;color:#fff;background:#0b2242}
     .selo.BASTIDOR{background:#475569}.selo.JULGAMENTO{background:#b45309}.selo.PROJETO{background:#1d4ed8}
-    .tit{font-weight:800;font-size:15px}
+    .tit{font-weight:800;font-size:15px;line-height:1.3}
+    input,select{border-radius:8px;border:1px solid #334155;padding:8px 10px;background:#0f294d;color:#f5f7fa}
+    .box{background:#102b52;border-radius:12px;padding:12px;margin-bottom:14px}
     .foot{position:fixed;left:0;right:0;bottom:0;background:#081931;border-top:1px solid #1e3a5f;padding:10px 16px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
-    input{border-radius:8px;border:1px solid #334155;padding:7px 10px;background:#0f294d;color:#f5f7fa}
   </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Curadoria <span>Fiscal</span></h1>
   <div class="sub" id="upd">Carregando feed.json...</div>
-  <div class="status" id="status"></div>
-  <div class="bar">
-    <button id="bHoje" class="on">Hoje (D0/D-1)</button>
-    <button id="bTudo">Tudo</button>
+  <div class="row" id="status"></div>
+
+  <div class="row">
+    <a class="lnk" href="https://in.gov.br" target="_blank" rel="noopener">INLabs / DOU</a>
+    <a class="lnk" href="https://planalto.gov.br" target="_blank" rel="noopener">Planalto</a>
+    <a class="lnk" href="https://fazenda.gov.br" target="_blank" rel="noopener">Portal NF-e</a>
+    <a class="lnk" href="https://www.gov.br" target="_blank" rel="noopener">NFS-e</a>
+    <a class="lnk" href="http://rfb.gov.br" target="_blank" rel="noopener">SPED</a>
+    <a class="lnk" href="https://fazenda.gov.br" target="_blank" rel="noopener">CONFAZ</a>
+    <a class="lnk" href="https://fazenda.gov.br" target="_blank" rel="noopener">RFB / SIJUT2</a>
+    <a class="lnk" href="https://receita.go.gov.br" target="_blank" rel="noopener">SEFAZ-GO</a>
+    <a class="lnk" href="https://stf.jus.br" target="_blank" rel="noopener">STF</a>
+    <a class="lnk" href="https://stj.jus.br" target="_blank" rel="noopener">STJ</a>
+    <a class="lnk" href="https://www.gov.br" target="_blank" rel="noopener">ANP</a>
+    <a class="lnk" href="https://www.gov.br" target="_blank" rel="noopener">ANEEL</a>
   </div>
+
+  <div class="box">
+    <div class="row" style="margin-bottom:0">
+      <select id="mSelo">
+        <option>NORMA</option><option>JULGAMENTO</option><option>PROJETO</option><option>BASTIDOR</option>
+      </select>
+      <input id="mData" type="date" />
+      <input id="mChave" placeholder="Ex.: NT-2025.002-1.60" style="width:165px" />
+      <input id="mFonte" placeholder="Fonte (ex.: SEFAZ-GO)" style="width:155px" />
+      <input id="mTit" placeholder="Achado manual para entrar no resumo de 3" style="flex:1;min-width:220px" />
+      <button id="bAdd" class="on">Adicionar</button>
+    </div>
+  </div>
+
+  <div class="row">
+    <button id="bHoje" class="on">Hoje</button>
+    <button id="bTudo">Tudo</button>
+    <input id="busca" placeholder="Buscar palavra ou ato..." style="flex:1;min-width:200px" />
+  </div>
+  <div class="row" id="cats"></div>
   <div class="grid" id="lista"></div>
 </div>
+
 <div class="foot">
   <span id="cnt">0/3 selecionados</span>
   <input id="contato" placeholder="Contato público (opcional)" />
@@ -44,22 +77,21 @@
   <button id="bCap" disabled>Copiar legenda</button>
   <button id="bLimpar">Limpar</button>
 </div>
+
 <script>
-let itens=[], modo="hoje", sel=[];
+let itens=[], modo="hoje", cat="Todas", sel=[];
 const diaUtil=(iso)=>{
   if(!iso) return false;
-  const ev=new Date(iso+"T12:00:00-03:00");
-  const h=new Date();
+  const ev=new Date(iso+"T12:00:00-03:00"), h=new Date();
   const maxH=(h.getDay()===1?72:36)*3600e3;
   return (h-ev)<=maxH && (h-ev)>=-12*3600e3;
 };
 const fmt=(iso)=>iso?iso.split("-").reverse().join("/"):"Data não confirmada";
 const wrap=(ctx,txt,x,y,w,lh,maxL)=>{
-  const ws=txt.split(/\s+/); let line="", lines=[];
-  for(const word of ws){
+  let line="", lines=[];
+  for(const word of txt.split(/\s+/)){
     const test=line?line+" "+word:word;
-    if(ctx.measureText(test).width>w && line){ lines.push(line); line=word; }
-    else line=test;
+    if(ctx.measureText(test).width>w && line){ lines.push(line); line=word; } else line=test;
   }
   if(line) lines.push(line);
   lines.slice(0,maxL).forEach((l,i)=>{
@@ -67,15 +99,32 @@ const wrap=(ctx,txt,x,y,w,lh,maxL)=>{
     ctx.fillText(l,x,y+i*lh);
   });
 };
+function baseFiltrada(){
+  const q=document.getElementById("busca").value.trim().toLowerCase();
+  return itens.filter(i=>{
+    if(i.superada) return false;
+    if(modo==="hoje" && (i.data_incerta || !diaUtil(i.data_evento))) return false;
+    if(q && !`${i.titulo} ${i.chave_unica} ${i.fonte}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+}
 function render(){
-  const vis=itens.filter(i=>!i.superada && (modo==="tudo" || (!i.data_incerta && diaUtil(i.data_evento))));
+  const base=baseFiltrada();
+  const nomes=["Todas",...new Set(base.map(i=>i.categoria))];
+  if(!nomes.includes(cat)) cat="Todas";
+  document.getElementById("cats").innerHTML=nomes.map(n=>{
+    const qtd=n==="Todas"?base.length:base.filter(i=>i.categoria===n).length;
+    return `<button data-cat="${n}" class="${cat===n?"on":""}">${n} (${qtd})</button>`;
+  }).join("");
+  document.querySelectorAll("#cats button").forEach(b=>b.onclick=()=>{cat=b.dataset.cat; render();});
   document.getElementById("bHoje").textContent=`Hoje (${itens.filter(i=>!i.superada && !i.data_incerta && diaUtil(i.data_evento)).length})`;
   document.getElementById("bTudo").textContent=`Tudo (${itens.filter(i=>!i.superada).length})`;
+
+  const vis=cat==="Todas"?base:base.filter(i=>i.categoria===cat);
   const el=document.getElementById("lista");
-  el.innerHTML=vis.length?"":'<div class="sub">Nenhum item nesta janela.</div>';
+  el.innerHTML=vis.length?"":'<div class="sub">Nenhum item nesta visão.</div>';
   for(const it of vis){
-    const travado=it.data_incerta||it.superada;
-    const checked=sel.includes(it.chave_unica);
+    const travado=it.data_incerta||it.superada, checked=sel.includes(it.chave_unica);
     const card=document.createElement("div"); card.className="card";
     card.innerHTML=`
       <div class="meta">
@@ -83,15 +132,12 @@ function render(){
         <span class="selo ${it.selo}">${it.selo}</span>
         <strong>${fmt(it.data_evento)}</strong>
         <span>${it.chave_unica}</span>
-        <span>${it.fonte}</span>
       </div>
       <div class="tit">${it.titulo}</div>
-      <div class="meta"><a href="${it.url}" target="_blank" rel="noopener">Abrir fonte</a></div>`;
+      <div class="meta"><span>${it.categoria} · ${it.fonte}</span>${it.url?`<a href="${it.url}" target="_blank" rel="noopener">Fonte</a>`:""}</div>`;
     card.querySelector("input").onchange=(e)=>{
-      if(e.target.checked){
-        if(sel.length>=3){ e.target.checked=false; return; }
-        sel.push(it.chave_unica);
-      } else sel=sel.filter(k=>k!==it.chave_unica);
+      if(e.target.checked){ if(sel.length>=3){ e.target.checked=false; return; } sel.push(it.chave_unica); }
+      else sel=sel.filter(k=>k!==it.chave_unica);
       syncBar();
     };
     el.appendChild(card);
@@ -135,31 +181,36 @@ function baixarPng(){
   ctx.fillStyle="#fef2f2"; ctx.fillRect(552,1054,474,132);
   ctx.fillStyle="#dc2626"; ctx.fillRect(552,1054,8,132);
   ctx.fillStyle="#0f172a"; ctx.font="800 21px system-ui,Arial"; ctx.fillText("Cuidado",576,1088);
-  ctx.font="500 19px system-ui,Arial"; wrap(ctx,"Bastidor e projeto não valem como norma publicada.",576,1120,432,26,2);
-  ctx.fillStyle="#f5f7fa"; ctx.font="800 28px system-ui,Arial"; ctx.fillText("Álefe Sâmeque",54,1256);
-  ctx.fillStyle="#cbd5e1"; ctx.font="600 20px system-ui,Arial"; ctx.fillText("Curadoria tributária",54,1288);
-  const ct=document.getElementById("contato").value.trim();
-  if(ct){
-    ctx.fillStyle="#f4c430"; ctx.beginPath(); ctx.roundRect(620,1232,406,62,31); ctx.fill();
-    ctx.fillStyle="#0b2242"; ctx.font="800 22px system-ui,Arial"; ctx.fillText(ct.slice(0,30),648,1271);
-  }
-  const a=document.createElement("a"); a.download=`resumo-3_${maxEv}.png`; a.href=c.toDataURL("image/png"); a.click();
+ctx.font="500 19px system-ui,Arial"; wrap(ctx,"Bastidor e projeto não valem como norma publicada.",576,1120,432,26,2);
+ctx.fillStyle="#f5f7fa"; ctx.font="800 28px system-ui,Arial"; ctx.fillText("Álefe Sâmeque",54,1256);
+ctx.fillStyle="#cbd5e1"; ctx.font="600 20px system-ui,Arial"; ctx.fillText("Curadoria tributária",54,1288);
+const ct=document.getElementById("contato").value.trim();
+if(ct){
+ctx.fillStyle="#f4c430"; ctx.beginPath(); ctx.roundRect(620,1232,406,62,31); ctx.fill();
+ctx.fillStyle="#0b2242"; ctx.font="800 22px system-ui,Arial"; ctx.fillText(ct.slice(0,30),648,1271);
 }
+const a=document.createElement("a"); a.download=resumo-3_${maxEv}.png; a.href=c.toDataURL("image/png"); a.click();
+}
+document.getElementById("bAdd").onclick=()=>{
+const data_evento=mData.value, titulo=mTit.value.trim();
+if(!data_evento || !titulo) return;
+const chave_unica=(mChave.value.trim()||"MANUAL-"+Date.now()).toUpperCase();
+itens.unshift({chave_unica,titulo,categoria:"Manual",selo:mSelo.value,data_evento,data_incerta:false,superada:false,fonte:mFonte.value.trim()||"Curadoria",url:""});
+mTit.value=""; mChave.value=""; render();
+};
 document.getElementById("bHoje").onclick=()=>{modo="hoje"; bHoje.classList.add("on"); bTudo.classList.remove("on"); render();};
 document.getElementById("bTudo").onclick=()=>{modo="tudo"; bTudo.classList.add("on"); bHoje.classList.remove("on"); render();};
+document.getElementById("busca").oninput=render;
 document.getElementById("bLimpar").onclick=()=>{sel=[]; render();};
 document.getElementById("bPng").onclick=baixarPng;
 document.getElementById("bCap").onclick=()=>{
-  const txt=escolhidos().map((i,n)=>`${n+1}) [${i.selo}] ${i.chave_unica} — ${i.titulo}`).join("\n")+"\nCuradoria: Álefe Sâmeque";
-  navigator.clipboard.writeText(txt);
+const txt=escolhidos().map((i,n)=>${n+1}) [${i.selo}] ${i.chave_unica} — ${i.titulo}).join("\n")+"\nCuradoria: Álefe Sâmeque";
+navigator.clipboard.writeText(txt);
 };
 fetch("./feed.json?t="+Date.now()).then(r=>r.json()).then(d=>{
-  itens=d.itens||[];
-  document.getElementById("upd").textContent="Última coleta: "+(d.atualizado_em||"-");
-  document.getElementById("status").innerHTML=Object.entries(d.status_fontes||{}).map(([k,v])=>
-    `<span class="pill ${v.estado==="ok"?"ok":"bad"}">${k}: ${v.estado}</span>`).join("");
-  render();
+itens=d.itens||[];
+document.getElementById("upd").textContent="Última coleta: "+(d.atualizado_em||"-");
+document.getElementById("status").innerHTML=Object.entries(d.status_fontes||{}).map(([k,v])=>
+<span class="pill ${v.estado==="ok"?"ok":"bad"}">${k}: ${v.estado}</span>).join("");
+render();
 }).catch(()=>{ document.getElementById("upd").textContent="Erro ao ler ./feed.json"; });
-</script>
-</body>
-</html>
