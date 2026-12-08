@@ -1,29 +1,29 @@
 {
-  "atualizado_em": "2026-12-08T13:42:25-03:00",
+  "atualizado_em": "2026-12-08T13:51:07-03:00",
   "status_fontes": {
     "STF": {
       "estado": "indisponivel",
-      "verificado_em": "2026-12-08T13:42:25-03:00",
-      "motivo": "HTTPError"
+      "verificado_em": "2026-12-08T13:51:07-03:00",
+      "motivo": "ValueError: retornou_html"
     },
     "STJ": {
       "estado": "indisponivel",
-      "verificado_em": "2026-12-08T13:42:25-03:00",
-      "motivo": "ParseError"
+      "verificado_em": "2026-12-08T13:51:07-03:00",
+      "motivo": "ParseError: syntax error: line 1, column 0"
     },
-    "Agencia Senado": {
+    "Camara API": {
       "estado": "indisponivel",
-      "verificado_em": "2026-12-08T13:42:25-03:00",
-      "motivo": "ParseError"
+      "verificado_em": "2026-12-08T13:51:07-03:00",
+      "motivo": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
     },
-    "Agencia Camara": {
+    "Senado API": {
       "estado": "indisponivel",
-      "verificado_em": "2026-12-08T13:42:25-03:00",
-      "motivo": "ParseError"
+      "verificado_em": "2026-12-08T13:51:07-03:00",
+      "motivo": "JSONDecodeError: Expecting value: line 3 column 1 (char 2)"
     },
     "INLabs": {
       "estado": "indisponivel",
-      "verificado_em": "2026-12-08T13:42:25-03:00",
+      "verificado_em": "2026-12-08T13:51:07-03:00",
       "motivo": "download_xml_pendente"
     }
   },
