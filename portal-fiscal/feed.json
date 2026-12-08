@@ -1,19 +1,19 @@
 {
-  "atualizado_em": "2026-12-08T13:54:23-03:00",
+  "atualizado_em": "2026-12-08T14:28:48-03:00",
   "status_fontes": {
     "Camara API": {
       "estado": "indisponivel",
-      "verificado_em": "2026-12-08T13:54:23-03:00",
+      "verificado_em": "2026-12-08T14:28:48-03:00",
       "motivo": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
     },
     "Senado API": {
       "estado": "indisponivel",
-      "verificado_em": "2026-12-08T13:54:23-03:00",
+      "verificado_em": "2026-12-08T14:28:48-03:00",
       "motivo": "HTTPError: HTTP Error 401: Unauthorized"
     },
     "INLabs": {
       "estado": "indisponivel",
-      "verificado_em": "2026-12-08T13:54:23-03:00",
+      "verificado_em": "2026-12-08T14:28:48-03:00",
       "motivo": "HTTPError: HTTP Error 403: Forbidden"
     }
   },
