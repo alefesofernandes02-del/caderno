@@ -1,0 +1,40 @@
+name: Portal Fiscal
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 10 * * 1-5'   # 07:00 BRT
+    - cron: '10 13 * * 1-5'  # 10:10 BRT (INLabs)
+    - cron: '30 13 * * 1-5'  # 10:30 BRT (retentativa)
+    - cron: '0 14 * * 1-5'   # 11:00 BRT (retentativa)
+    - cron: '30 16 * * 1-5'  # 13:30 BRT
+    - cron: '0 19 * * 1-5'   # 16:00 BRT
+
+permissions:
+  contents: write
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar dependencias
+        run: |
+          if [ -f portal-fiscal/requirements.txt ]; then
+            pip install -r portal-fiscal/requirements.txt
+          fi
+      - name: Rodar coletor
+        env:
+          INLABS_EMAIL: ${{ secrets.INLABS_EMAIL }}
+          INLABS_SENHA: ${{ secrets.INLABS_SENHA }}
+        run: python -m portal-fiscal.collector
+      - name: Salvar feed.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "chore: atualiza feed.json"
+          git push
