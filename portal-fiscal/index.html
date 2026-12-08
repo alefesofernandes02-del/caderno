@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Curadoria Fiscal</title>
+  <style>
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:#0b2242;color:#f5f7fa}
+    .wrap{max-width:980px;margin:0 auto;padding:20px 16px 96px}
+    h1{margin:0 0 6px;font-size:22px}
+    h1 span{color:#f4c430}
+    .sub{font-size:13px;color:#cbd5e1;margin-bottom:14px}
+    .bar,.status{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+    button{border:0;border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer;background:#163866;color:#f5f7fa}
+    button.on{background:#f4c430;color:#0b2242}
+    button:disabled{opacity:.45;cursor:not-allowed}
+    .pill{font-size:12px;padding:4px 9px;border-radius:999px;background:#13345e}
+    .ok{color:#86efac}.bad{color:#fca5a5}
+    .grid{display:grid;gap:12px}
+    .card{background:#f5f7fa;color:#0f172a;border-radius:14px;padding:14px;display:grid;gap:6px}
+    .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px;color:#334155}
+    .selo{padding:2px 8px;border-radius:999px;font-weight:800;color:#fff;background:#0b2242}
+    .selo.BASTIDOR{background:#475569}.selo.JULGAMENTO{background:#b45309}.selo.PROJETO{background:#1d4ed8}
+    .tit{font-weight:800;font-size:15px}
+    .foot{position:fixed;left:0;right:0;bottom:0;background:#081931;border-top:1px solid #1e3a5f;padding:10px 16px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+    input{border-radius:8px;border:1px solid #334155;padding:7px 10px;background:#0f294d;color:#f5f7fa}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Curadoria <span>Fiscal</span></h1>
+  <div class="sub" id="upd">Carregando feed.json...</div>
+  <div class="status" id="status"></div>
+  <div class="bar">
+    <button id="bHoje" class="on">Hoje (D0/D-1)</button>
+    <button id="bTudo">Tudo</button>
+  </div>
+  <div class="grid" id="lista"></div>
+</div>
+<div class="foot">
+  <span id="cnt">0/3 selecionados</span>
+  <input id="contato" placeholder="Contato público (opcional)" />
+  <button id="bPng" class="on" disabled>Baixar Resumo (3)</button>
+  <button id="bCap" disabled>Copiar legenda</button>
+  <button id="bLimpar">Limpar</button>
+</div>
+<script>
+let itens=[], modo="hoje", sel=[];
+const diaUtil=(iso)=>{
+  if(!iso) return false;
+  const ev=new Date(iso+"T12:00:00-03:00");
+  const h=new Date();
+  const maxH=(h.getDay()===1?72:36)*3600e3;
+  return (h-ev)<=maxH && (h-ev)>=-12*3600e3;
+};
+const fmt=(iso)=>iso?iso.split("-").reverse().join("/"):"Data não confirmada";
+const wrap=(ctx,txt,x,y,w,lh,maxL)=>{
+  const ws=txt.split(/\s+/); let line="", lines=[];
+  for(const word of ws){
+    const test=line?line+" "+word:word;
+    if(ctx.measureText(test).width>w && line){ lines.push(line); line=word; }
+    else line=test;
+  }
+  if(line) lines.push(line);
+  lines.slice(0,maxL).forEach((l,i)=>{
+    if(i===maxL-1 && lines.length>maxL) l=l.slice(0,-3)+"...";
+    ctx.fillText(l,x,y+i*lh);
+  });
+};
+function render(){
+  const vis=itens.filter(i=>!i.superada && (modo==="tudo" || (!i.data_incerta && diaUtil(i.data_evento))));
+  document.getElementById("bHoje").textContent=`Hoje (${itens.filter(i=>!i.superada && !i.data_incerta && diaUtil(i.data_evento)).length})`;
+  document.getElementById("bTudo").textContent=`Tudo (${itens.filter(i=>!i.superada).length})`;
+  const el=document.getElementById("lista");
+  el.innerHTML=vis.length?"":'<div class="sub">Nenhum item nesta janela.</div>';
+  for(const it of vis){
+    const travado=it.data_incerta||it.superada;
+    const checked=sel.includes(it.chave_unica);
+    const card=document.createElement("div"); card.className="card";
+    card.innerHTML=`
+      <div class="meta">
+        <label><input type="checkbox" ${checked?"checked":""} ${travado?"disabled":""}> selecionar</label>
+        <span class="selo ${it.selo}">${it.selo}</span>
+        <strong>${fmt(it.data_evento)}</strong>
+        <span>${it.chave_unica}</span>
+        <span>${it.fonte}</span>
+      </div>
+      <div class="tit">${it.titulo}</div>
+      <div class="meta"><a href="${it.url}" target="_blank" rel="noopener">Abrir fonte</a></div>`;
+    card.querySelector("input").onchange=(e)=>{
+      if(e.target.checked){
+        if(sel.length>=3){ e.target.checked=false; return; }
+        sel.push(it.chave_unica);
+      } else sel=sel.filter(k=>k!==it.chave_unica);
+      syncBar();
+    };
+    el.appendChild(card);
+  }
+  syncBar();
+}
+function syncBar(){
+  document.getElementById("cnt").textContent=`${sel.length}/3 selecionados`;
+  document.getElementById("bPng").disabled=sel.length!==3;
+  document.getElementById("bCap").disabled=sel.length!==3;
+}
+function escolhidos(){ return sel.map(k=>itens.find(i=>i.chave_unica===k)).filter(Boolean); }
+function baixarPng(){
+  const list=escolhidos(); if(list.length!==3) return;
+  const c=document.createElement("canvas"); c.width=1080; c.height=1350;
+  const ctx=c.getContext("2d");
+  const g=ctx.createLinearGradient(0,0,0,1350); g.addColorStop(0,"#0b2242"); g.addColorStop(1,"#13345e");
+  ctx.fillStyle=g; ctx.fillRect(0,0,1080,1350);
+  ctx.fillStyle="#f4c430"; ctx.fillRect(54,54,10,92);
+  ctx.fillStyle="#f5f7fa"; ctx.font="800 42px system-ui,Arial"; ctx.fillText("RESUMO FISCAL",82,96);
+  ctx.fillStyle="#f4c430"; ctx.fillText("3 PONTOS DO DIA",82,142);
+  const maxEv=list.map(i=>i.data_evento).sort().pop();
+  ctx.fillStyle="#cbd5e1"; ctx.font="600 22px system-ui,Arial"; ctx.fillText("Referência real: "+fmt(maxEv),82,178);
+  ctx.fillStyle="#f4c430"; ctx.fillRect(54,202,972,56);
+  ctx.fillStyle="#0b2242"; ctx.font="800 23px system-ui,Arial";
+  ctx.fillText("Curadoria objetiva: separe norma vigente de bastidor antes de repassar.",76,238);
+  list.forEach((it,idx)=>{
+    const y=286+idx*250;
+    ctx.fillStyle="#f5f7fa"; ctx.beginPath(); ctx.roundRect(54,y,972,226,18); ctx.fill();
+    ctx.fillStyle="#0b2242"; ctx.font="800 20px system-ui,Arial";
+    ctx.fillText(`${idx+1}. ${it.selo}  ·  ${fmt(it.data_evento)}  ·  ${it.chave_unica}`,80,y+42);
+    ctx.fillStyle="#0f172a"; ctx.font="700 27px system-ui,Arial";
+    wrap(ctx,it.titulo,80,y+86,920,36,3);
+    ctx.fillStyle="#475569"; ctx.font="600 19px system-ui,Arial";
+    ctx.fillText("Fonte: "+it.fonte,80,y+202);
+  });
+  ctx.fillStyle="#ecfdf5"; ctx.fillRect(54,1054,474,132);
+  ctx.fillStyle="#16a34a"; ctx.fillRect(54,1054,8,132);
+  ctx.fillStyle="#0f172a"; ctx.font="800 21px system-ui,Arial"; ctx.fillText("Como usar",78,1088);
+  ctx.font="500 19px system-ui,Arial"; wrap(ctx,"Confira o ato na fonte antes de mexer em ERP ou orientação.",78,1120,432,26,2);
+  ctx.fillStyle="#fef2f2"; ctx.fillRect(552,1054,474,132);
+  ctx.fillStyle="#dc2626"; ctx.fillRect(552,1054,8,132);
+  ctx.fillStyle="#0f172a"; ctx.font="800 21px system-ui,Arial"; ctx.fillText("Cuidado",576,1088);
+  ctx.font="500 19px system-ui,Arial"; wrap(ctx,"Bastidor e projeto não valem como norma publicada.",576,1120,432,26,2);
+  ctx.fillStyle="#f5f7fa"; ctx.font="800 28px system-ui,Arial"; ctx.fillText("Álefe Sâmeque",54,1256);
+  ctx.fillStyle="#cbd5e1"; ctx.font="600 20px system-ui,Arial"; ctx.fillText("Curadoria tributária",54,1288);
+  const ct=document.getElementById("contato").value.trim();
+  if(ct){
+    ctx.fillStyle="#f4c430"; ctx.beginPath(); ctx.roundRect(620,1232,406,62,31); ctx.fill();
+    ctx.fillStyle="#0b2242"; ctx.font="800 22px system-ui,Arial"; ctx.fillText(ct.slice(0,30),648,1271);
+  }
+  const a=document.createElement("a"); a.download=`resumo-3_${maxEv}.png`; a.href=c.toDataURL("image/png"); a.click();
+}
+document.getElementById("bHoje").onclick=()=>{modo="hoje"; bHoje.classList.add("on"); bTudo.classList.remove("on"); render();};
+document.getElementById("bTudo").onclick=()=>{modo="tudo"; bTudo.classList.add("on"); bHoje.classList.remove("on"); render();};
+document.getElementById("bLimpar").onclick=()=>{sel=[]; render();};
+document.getElementById("bPng").onclick=baixarPng;
+document.getElementById("bCap").onclick=()=>{
+  const txt=escolhidos().map((i,n)=>`${n+1}) [${i.selo}] ${i.chave_unica} — ${i.titulo}`).join("\n")+"\nCuradoria: Álefe Sâmeque";
+  navigator.clipboard.writeText(txt);
+};
+fetch("./feed.json?t="+Date.now()).then(r=>r.json()).then(d=>{
+  itens=d.itens||[];
+  document.getElementById("upd").textContent="Última coleta: "+(d.atualizado_em||"-");
+  document.getElementById("status").innerHTML=Object.entries(d.status_fontes||{}).map(([k,v])=>
+    `<span class="pill ${v.estado==="ok"?"ok":"bad"}">${k}: ${v.estado}</span>`).join("");
+  render();
+}).catch(()=>{ document.getElementById("upd").textContent="Erro ao ler ./feed.json"; });
+</script>
+</body>
+</html>
