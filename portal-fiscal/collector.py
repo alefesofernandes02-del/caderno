@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import re
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -11,11 +12,15 @@ from pathlib import Path
 BASE = Path("portal-fiscal")
 FEED = BASE / "feed.json"
 
-FEEDS = {
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126.0 Safari/537.36",
+    "Accept": "application/json, application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
+    "Accept-Language": "pt-BR,pt;q=0.9",
+}
+
+RSS_FEEDS = {
     "STF": ("STF/STJ/TST", "https://stf.jus.br"),
     "STJ": ("STF/STJ/TST", "https://stj.jus.br"),
-    "Agencia Senado": ("Reforma CBS/IBS", "https://senado.leg.br"),
-    "Agencia Camara": ("Reforma CBS/IBS", "https://camara.leg.br"),
 }
 
 DESCARTE = (
@@ -33,19 +38,25 @@ INCLUSAO = (
 )
 
 
+def get_bytes(url):
+    req = urllib.request.Request(url, headers=HEADERS)
+    with urllib.request.urlopen(req, timeout=25) as resp:
+        return resp.read()
+
+
 def parse_data(raw):
     if not raw:
         return None
+    m = re.search(r"(\d{4}-\d{2}-\d{2})", raw)
+    if m:
+        return m.group(1)
     try:
         return email.utils.parsedate_to_datetime(raw).date().isoformat()
     except Exception:
-        pass
-    m = re.search(r"(\d{4}-\d{2}-\d{2})", raw)
-    return m.group(1) if m else None
+        return None
 
 
 def chave_unica(fonte, titulo, data_evento):
-    txt = f"{titulo}"
     for tipo, pat in [
         ("ADI", r"\bADI\s*n?[º°]?\s*([\d.]+)"),
         ("ADC", r"\bADC\s*n?[º°]?\s*([\d.]+)"),
@@ -57,8 +68,9 @@ def chave_unica(fonte, titulo, data_evento):
         ("DEC", r"\bDecreto\s*n?[º°]?\s*([\d.]+)[/\s.-]+(\d{4})"),
         ("PEC", r"\bPEC\s*n?[º°]?\s*(\d+)[/\s.-]+(\d{4})"),
         ("PLP", r"\bPLP\s*n?[º°]?\s*(\d+)[/\s.-]+(\d{4})"),
+        ("PL", r"\bPL\s*n?[º°]?\s*(\d+)[/\s.-]+(\d{4})"),
     ]:
-        m = re.search(pat, txt, re.I)
+        m = re.search(pat, titulo, re.I)
         if m:
             nums = "-".join(g.replace(".", "") for g in m.groups())
             return f"{tipo}-{nums}"
@@ -66,19 +78,11 @@ def chave_unica(fonte, titulo, data_evento):
     return "HASH-" + hashlib.sha1(base.encode()).hexdigest()[:12]
 
 
-def selo_por_fonte(fonte, titulo):
-    t = titulo.lower()
-    if fonte in ("STF", "STJ"):
-        return "JULGAMENTO"
-    if fonte in ("Agencia Senado", "Agencia Camara") or re.search(r"\b(pl|plp|pec)\b", t):
-        return "PROJETO"
-    return "BASTIDOR"
-
-
 def ler_rss(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "portal-fiscal/1.0"})
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        root = ET.fromstring(resp.read())
+    raw = get_bytes(url).lstrip(b"\xef\xbb\xbf \t\r\n")
+    if raw[:20].lower().startswith((b"<!doctype", b"<html")):
+        raise ValueError("retornou_html")
+    root = ET.fromstring(raw)
     itens = []
     for el in root.findall(".//item") + root.findall(".//{http://w3.org}entry"):
         titulo = (el.findtext("title") or el.findtext("{http://w3.org}title") or "").strip()
@@ -97,9 +101,87 @@ def ler_rss(url):
     return itens
 
 
+def ler_camara_api(data_ini, data_fim):
+    qs = urllib.parse.urlencode({
+        "dataApresentacaoInicio": data_ini,
+        "dataApresentacaoFim": data_fim,
+        "siglaTipo": "PLP,PEC,PL",
+        "itens": 50,
+        "ordem": "DESC",
+        "ordenarPor": "id",
+    })
+    data = json.loads(get_bytes(f"https://camara.leg.br?{qs}"))
+    itens = []
+    for p in data.get("dados", []):
+        sigla = f"{p.get('siglaTipo', '')} {p.get('numero', '')}/{p.get('ano', '')}".strip()
+        ementa = (p.get("ementa") or "").strip()
+        titulo = f"{sigla} - {ementa}"[:180]
+        url = f"https://camara.leg.br{p.get('id', '')}"
+        itens.append((titulo, url, p.get("dataApresentacao") or ""))
+    return itens
+
+
+def ler_senado_api():
+    raw = get_bytes("https://senado.leg.br")
+    data = json.loads(raw)
+    materias = (
+        data.get("ListaMateriasAtualizadas", {})
+        .get("Materias", {})
+        .get("Materia", [])
+    )
+    if isinstance(materias, dict):
+        materias = [materias]
+    itens = []
+    for m in materias:
+        ident = m.get("IdentificacaoMateria", {})
+        sigla = f"{ident.get('SiglaSubtipoMateria', '')} {ident.get('NumeroMateria', '')}/{ident.get('AnoMateria', '')}".strip()
+        ementa = (m.get("EmentaMateria") or "").strip()
+        titulo = f"{sigla} - {ementa}"[:180]
+        cod = ident.get("CodigoMateria", "")
+        url = f"https://senado.leg.br{cod}"
+        pub = m.get("DataUltimaAtualizacao") or ""
+        if sigla:
+            itens.append((titulo, url, pub))
+    return itens
+
+
+def gravar(mapa, fonte, categoria, selo, brutos, hoje, filtrar=True):
+    for titulo, link, pub in brutos:
+        low = titulo.lower()
+        if any(p in low for p in DESCARTE):
+            continue
+        if filtrar and not any(p in low for p in INCLUSAO):
+            continue
+
+        data_ev = parse_data(pub)
+        chave = chave_unica(fonte, titulo, data_ev)
+        if chave in mapa:
+            sec = mapa[chave].setdefault("fontes_secundarias", [])
+            if fonte != mapa[chave]["fonte"] and fonte not in sec:
+                sec.append(fonte)
+            continue
+
+        mapa[chave] = {
+            "chave_unica": chave,
+            "titulo": titulo,
+            "categoria": categoria,
+            "selo": selo,
+            "data_evento": data_ev,
+            "data_incerta": data_ev is None,
+            "data_coleta": hoje[:10],
+            "superada": False,
+            "fonte": fonte,
+            "fontes_secundarias": [],
+            "url": link,
+        }
+
+
 def main():
     BASE.mkdir(parents=True, exist_ok=True)
-    hoje = dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).isoformat(timespec="seconds")
+    agora = dt.datetime.now(dt.timezone(dt.timedelta(hours=-3)))
+    hoje = agora.isoformat(timespec="seconds")
+    ini_5d = (agora.date() - dt.timedelta(days=5)).isoformat()
+    fim = agora.date().isoformat()
 
     atual = {"itens": [], "status_fontes": {}}
     if FEED.exists():
@@ -111,42 +193,22 @@ def main():
     mapa = {i["chave_unica"]: i for i in atual.get("itens", []) if "chave_unica" in i}
     status = {}
 
-    for fonte, (categoria, url) in FEEDS.items():
+    for fonte, (categoria, url) in RSS_FEEDS.items():
         try:
-            brutos = ler_rss(url)
+            gravar(mapa, fonte, categoria, "JULGAMENTO", ler_rss(url), hoje)
             status[fonte] = {"estado": "ok", "verificado_em": hoje}
         except Exception as e:
-            status[fonte] = {"estado": "indisponivel", "verificado_em": hoje, "motivo": type(e).__name__}
-            continue
+            status[fonte] = {"estado": "indisponivel", "verificado_em": hoje, "motivo": f"{type(e).__name__}: {e}"[:80]}
 
-        for titulo, link, pub in brutos:
-            low = titulo.lower()
-            if any(p in low for p in DESCARTE):
-                continue
-            if not any(p in low for p in INCLUSAO):
-                continue
-
-            data_ev = parse_data(pub)
-            chave = chave_unica(fonte, titulo, data_ev)
-            if chave in mapa:
-                sec = mapa[chave].setdefault("fontes_secundarias", [])
-                if fonte != mapa[chave]["fonte"] and fonte not in sec:
-                    sec.append(fonte)
-                continue
-
-            mapa[chave] = {
-                "chave_unica": chave,
-                "titulo": titulo,
-                "categoria": categoria,
-                "selo": selo_por_fonte(fonte, titulo),
-                "data_evento": data_ev,
-                "data_incerta": data_ev is None,
-                "data_coleta": hoje[:10],
-                "superada": False,
-                "fonte": fonte,
-                "fontes_secundarias": [],
-                "url": link,
-            }
+    for fonte, fn in [
+        ("Camara API", lambda: ler_camara_api(ini_5d, fim)),
+        ("Senado API", ler_senado_api),
+    ]:
+        try:
+            gravar(mapa, fonte, "Reforma CBS/IBS", "PROJETO", fn(), hoje)
+            status[fonte] = {"estado": "ok", "verificado_em": hoje}
+        except Exception as e:
+            status[fonte] = {"estado": "indisponivel", "verificado_em": hoje, "motivo": f"{type(e).__name__}: {e}"[:80]}
 
     tem_inlabs = bool(os.getenv("INLABS_EMAIL") and os.getenv("INLABS_SENHA"))
     status["INLabs"] = {
