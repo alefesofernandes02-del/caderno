@@ -1,21 +1,83 @@
 {
-  "atualizado_em": "2026-12-08T14:28:48-03:00",
+  "atualizado_em": "2026-12-08T14:57:37-03:00",
   "status_fontes": {
+    "Portal NF-e": {
+      "estado": "indisponivel",
+      "verificado_em": "2026-12-08T14:57:37-03:00",
+      "motivo": "URLError: <urlopen error [Errno -5] No address associated with hostname>"
+    },
+    "CGIBS": {
+      "estado": "ok",
+      "verificado_em": "2026-12-08T14:57:37-03:00"
+    },
+    "SEFAZ-GO": {
+      "estado": "indisponivel",
+      "verificado_em": "2026-12-08T14:57:37-03:00",
+      "motivo": "URLError: <urlopen error [Errno -2] Name or service not known>"
+    },
     "Camara API": {
       "estado": "indisponivel",
-      "verificado_em": "2026-12-08T14:28:48-03:00",
-      "motivo": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
-    },
-    "Senado API": {
-      "estado": "indisponivel",
-      "verificado_em": "2026-12-08T14:28:48-03:00",
-      "motivo": "HTTPError: HTTP Error 401: Unauthorized"
+      "verificado_em": "2026-12-08T14:57:37-03:00",
+      "motivo": "ValueError: bloqueio_waf_nuvem"
     },
     "INLabs": {
       "estado": "indisponivel",
-      "verificado_em": "2026-12-08T14:28:48-03:00",
-      "motivo": "HTTPError: HTTP Error 403: Forbidden"
+      "verificado_em": "2026-12-08T14:57:37-03:00",
+      "motivo": "bloqueado_ip_nuvem_github"
     }
   },
-  "itens": []
+  "itens": [
+    {
+      "chave_unica": "HASH-811118dbd213",
+      "titulo": "CGIBS - Comitê Gestor do IBS",
+      "categoria": "Reforma CBS/IBS",
+      "selo": "NORMA",
+      "data_evento": null,
+      "data_incerta": true,
+      "data_coleta": "2026-12-08",
+      "superada": false,
+      "fonte": "CGIBS",
+      "fontes_secundarias": [],
+      "url": "https://cgibs.gov.br/"
+    },
+    {
+      "chave_unica": "HASH-b187f6830ef0",
+      "titulo": "Programa de conformidade para 2027 reconhece boa-fé do contribuinte na transição da reforma tributária",
+      "categoria": "Reforma CBS/IBS",
+      "selo": "NORMA",
+      "data_evento": null,
+      "data_incerta": true,
+      "data_coleta": "2026-12-08",
+      "superada": false,
+      "fonte": "CGIBS",
+      "fontes_secundarias": [],
+      "url": "https://cgibs.gov.br/programa-de-conformidade-reconhece-boa-fe-do-contribuinte-na-transicao-da-reforma-tributaria"
+    },
+    {
+      "chave_unica": "HASH-98c343f5f4c2",
+      "titulo": "RFB e CGIBS prorrogam prazo para opção de cooperativas pelo regime específico do IBS e da CBS",
+      "categoria": "Reforma CBS/IBS",
+      "selo": "NORMA",
+      "data_evento": null,
+      "data_incerta": true,
+      "data_coleta": "2026-12-08",
+      "superada": false,
+      "fonte": "CGIBS",
+      "fontes_secundarias": [],
+      "url": "https://cgibs.gov.br/rfb-e-cgibs-prorrogam-ate-15-de-dezembro-prazo-para-opcao-de-cooperativas-pelo-regime-especifico-do-i"
+    },
+    {
+      "chave_unica": "HASH-5e40f2b374ce",
+      "titulo": "Programa de Conformidade tem como principal meta trazer segurança aos contribuintes, diz Presidente do CGIBS",
+      "categoria": "Reforma CBS/IBS",
+      "selo": "NORMA",
+      "data_evento": null,
+      "data_incerta": true,
+      "data_coleta": "2026-12-08",
+      "superada": false,
+      "fonte": "CGIBS",
+      "fontes_secundarias": [],
+      "url": "https://cgibs.gov.br/plano-nacional-de-conformidade-tributaria-tem-como-principal-meta-trazer-seguranca-aos-contribuintes-diz-presidente-do-cgibs"
+    }
+  ]
 }
