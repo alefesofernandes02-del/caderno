@@ -1,19 +1,15 @@
 import datetime as dt
 import hashlib
-import http.cookiejar
-import io
+import html
 import json
-import os
 import re
+import ssl
 import urllib.parse
 import urllib.request
-import xml.etree.ElementTree as ET
-import zipfile
 from pathlib import Path
 
 BASE = Path("portal-fiscal")
 FEED = BASE / "feed.json"
-
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126.0 Safari/537.36"
 
 DESCARTE = (
@@ -28,16 +24,22 @@ INCLUSAO = (
     "tribut", "fiscal", "receita", "sefaz", "nf-e", "nfe", "nfs-e",
     "sped", "etanol", "combust", "agro", "funrural", "senar",
     "progoias", "progoiás", "reforma", "selic", "energia", "cgibs",
+    "nota tecnica", "nota técnica", "ato tecnico", "ato técnico",
+    "ato conjunto", "pacote de liberacao", "pacote de liberação",
 )
 
 
-def get_json(url):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=25) as resp:
-        raw = resp.read().decode("utf-8", errors="replace").strip()
-    if not raw:
-        raise ValueError("resposta_vazia")
-    return json.loads(raw)
+def get_text(url, accept="text/html,*/*;q=0.8", insecure=False):
+    ctx = ssl._create_unverified_context() if insecure else None
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": accept})
+    with urllib.request.urlopen(req, timeout=25, context=ctx) as resp:
+        raw = resp.read()
+    for enc in ("utf-8", "latin-1"):
+        try:
+            return raw.decode(enc)
+        except Exception:
+            pass
+    return raw.decode("utf-8", errors="replace")
 
 
 def parse_data(raw):
@@ -53,9 +55,9 @@ def parse_data(raw):
 def chave_unica(fonte, titulo, data_evento):
     for tipo, pat in [
         ("ATC", r"\bAto T[eé]cnico Conjunto\s*n?[º°]?\s*(\d+)[/\s.-]+(\d{4})"),
+        ("AC", r"\bAto Conjunto[^0-9]{0,15}(\d+)[/\s.-]+(\d{4})"),
         ("NT", r"\b(?:NT|Nota T[eé]cnica)\s*([\d.]+)"),
         ("IN", r"\b(?:IN|Instru[cç][aã]o Normativa)[^0-9]{0,12}([\d.]+)[/\s.-]+(\d{4})"),
-        ("LC", r"\b(?:LC|Lei Complementar)\s*n?[º°]?\s*(\d+)[/\s.-]+(\d{4})"),
         ("DEC", r"\bDecreto\s*n?[º°]?\s*([\d.]+)[/\s.-]+(\d{4})"),
         ("PEC", r"\bPEC\s*n?[º°]?\s*(\d+)[/\s.-]+(\d{4})"),
         ("PLP", r"\bPLP\s*n?[º°]?\s*(\d+)[/\s.-]+(\d{4})"),
@@ -69,99 +71,47 @@ def chave_unica(fonte, titulo, data_evento):
     return "HASH-" + hashlib.sha1(base.encode()).hexdigest()[:12]
 
 
-def ler_camara_api(data_ini, data_fim):
+def limpar_html(s):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
+
+
+def ler_links(url, base_url, insecure=False):
+    pagina = get_text(url, insecure=insecure)
+    itens = []
+    for href, corpo in re.findall(r'<a[^>]+href=["\']([^"\']+)["\'][^>]*>(.*?)</a>', pagina, re.I | re.S):
+        titulo = limpar_html(corpo)
+        if len(titulo) < 18:
+            continue
+        link = urllib.parse.urljoin(base_url, href)
+        itens.append((titulo[:180], link, parse_data(titulo) or parse_data(href)))
+    return itens
+
+
+def ler_camara(data_ini, data_fim):
     qs = urllib.parse.urlencode({
         "dataApresentacaoInicio": data_ini,
         "dataApresentacaoFim": data_fim,
         "siglaTipo": "PLP,PEC,PL",
-        "itens": 100,
-        "ordem": "DESC",
-        "ordenarPor": "id",
+        "itens": 50,
     })
-    data = get_json(f"https://camara.leg.br?{qs}")
+    txt = get_text(f"https://camara.leg.br?{qs}", accept="application/json").strip()
+    if not txt.startswith("{"):
+        raise ValueError("bloqueio_waf_nuvem")
     itens = []
-    for p in data.get("dados", []):
+    for p in json.loads(txt).get("dados", []):
         sigla = f"{p.get('siglaTipo', '')} {p.get('numero', '')}/{p.get('ano', '')}".strip()
         ementa = (p.get("ementa") or "").strip()
-        url = f"https://camara.leg.br{p.get('id', '')}"
-        itens.append((f"{sigla} - {ementa}"[:180], url, p.get("dataApresentacao") or ""))
+        link = f"https://camara.leg.br{p.get('id', '')}"
+        itens.append((f"{sigla} - {ementa}"[:180], link, p.get("dataApresentacao")))
     return itens
 
 
-def ler_senado_api():
-    data = get_json("https://senado.leg.br")
-    materias = data.get("ListaMateriasAtualizadas", {}).get("Materias", {}).get("Materia", [])
-    if isinstance(materias, dict):
-        materias = [materias]
-    itens = []
-    for m in materias:
-        ident = m.get("IdentificacaoMateria", {})
-        sigla = f"{ident.get('SiglaSubtipoMateria', '')} {ident.get('NumeroMateria', '')}/{ident.get('AnoMateria', '')}".strip()
-        ementa = (m.get("EmentaMateria") or "").strip()
-        cod = ident.get("CodigoMateria", "")
-        url = f"https://senado.leg.br{cod}"
-        if sigla:
-            itens.append((f"{sigla} - {ementa}"[:180], url, m.get("DataUltimaAtualizacao") or ""))
-    return itens
-
-
-def ler_inlabs_do1(email, senha, datas):
-    cj = http.cookiejar.CookieJar()
-    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
-    form = urllib.parse.urlencode({"email": email, "password": senha}).encode()
-    req = urllib.request.Request(
-        "https://in.gov.br",
-        data=form,
-        headers={"User-Agent": UA, "Content-Type": "application/x-www-form-urlencoded"},
-    )
-    opener.open(req, timeout=25).read()
-    if not any("inlabs_session_cookie" in c.name for c in cj):
-        raise RuntimeError("login_inlabs_recusado")
-
-    itens, baixados = [], 0
-    for d in datas:
-        nome = f"{d}-DO1.zip"
-        url = f"https://in.gov.br{d}&dl={nome}"
-        try:
-            raw = opener.open(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=45).read()
-        except Exception:
-            continue
-        if not raw.startswith(b"PK"):
-            continue
-        baixados += 1
-        with zipfile.ZipFile(io.BytesIO(raw)) as zf:
-            for member in zf.namelist():
-                if not member.lower().endswith(".xml"):
-                    continue
-                try:
-                    root = ET.fromstring(zf.read(member))
-                except Exception:
-                    continue
-                art = root.find(".//article")
-                if art is None:
-                    continue
-                pub = parse_data(art.attrib.get("pubDate", "")) or d
-                ident = "".join(root.findall(".//Identifica")[0].itertext()).strip() if root.findall(".//Identifica") else ""
-                ementa = "".join(root.findall(".//Ementa")[0].itertext()).strip() if root.findall(".//Ementa") else ""
-                texto = "".join(root.findall(".//Texto")[0].itertext()).strip() if root.findall(".//Texto") else ""
-                titulo = (f"{ident} - {ementa}" if ementa else ident or texto[:120]).strip()[:180]
-                blob = f"{titulo} {texto[:1500]}".lower()
-                if any(p in blob for p in DESCARTE):
-                    continue
-                if not any(p in blob for p in INCLUSAO):
-                    continue
-                itens.append((titulo, f"https://in.gov.br{d}", pub))
-    if baixados == 0:
-        raise FileNotFoundError("sem_zip_do1_no_periodo")
-    return itens
-
-
-def gravar(mapa, fonte, categoria, selo, brutos, hoje, filtrar=True):
+def gravar(mapa, fonte, categoria, selo, brutos, hoje):
     for titulo, link, pub in brutos:
         low = titulo.lower()
         if any(p in low for p in DESCARTE):
             continue
-        if filtrar and not any(p in low for p in INCLUSAO):
+        if not any(p in low for p in INCLUSAO):
             continue
         data_ev = parse_data(pub)
         chave = chave_unica(fonte, titulo, data_ev)
@@ -202,27 +152,29 @@ def main():
     mapa = {i["chave_unica"]: i for i in atual.get("itens", []) if "chave_unica" in i}
     status = {}
 
-    for fonte, fn in [
-        ("Camara API", lambda: ler_camara_api(ini_10d, fim)),
-        ("Senado API", ler_senado_api),
-    ]:
+    fontes = [
+        ("Portal NF-e", "NT Tecnica NF-e/NFC-e", "NORMA",
+         lambda: ler_links("https://fazenda.gov.br", "https://fazenda.gov.br", insecure=True)),
+        ("CGIBS", "Reforma CBS/IBS", "NORMA",
+         lambda: ler_links("https://cgibs.gov.br", "https://cgibs.gov.br")),
+        ("SEFAZ-GO", "Goias / SEFAZ-GO", "NORMA",
+         lambda: ler_links("https://receita.go.gov.br", "https://receita.go.gov.br")),
+        ("Camara API", "Reforma CBS/IBS", "PROJETO",
+         lambda: ler_camara(ini_10d, fim)),
+    ]
+
+    for fonte, cat, selo, fn in fontes:
         try:
-            gravar(mapa, fonte, "Reforma CBS/IBS", "PROJETO", fn(), hoje)
+            gravar(mapa, fonte, cat, selo, fn(), hoje)
             status[fonte] = {"estado": "ok", "verificado_em": hoje}
         except Exception as e:
             status[fonte] = {"estado": "indisponivel", "verificado_em": hoje, "motivo": f"{type(e).__name__}: {e}"[:80]}
 
-    email = os.getenv("INLABS_EMAIL", "").strip()
-    senha = os.getenv("INLABS_SENHA", "").strip()
-    if not (email and senha):
-        status["INLabs"] = {"estado": "indisponivel", "verificado_em": hoje, "motivo": "credenciais_ausentes"}
-    else:
-        datas = [(agora.date() - dt.timedelta(days=k)).isoformat() for k in range(3)]
-        try:
-            gravar(mapa, "INLabs DO1", "Diario Oficial da Uniao", "NORMA", ler_inlabs_do1(email, senha, datas), hoje, filtrar=False)
-            status["INLabs"] = {"estado": "ok", "verificado_em": hoje}
-        except Exception as e:
-            status["INLabs"] = {"estado": "indisponivel", "verificado_em": hoje, "motivo": f"{type(e).__name__}: {e}"[:80]}
+    status["INLabs"] = {
+        "estado": "indisponivel",
+        "verificado_em": hoje,
+        "motivo": "bloqueado_ip_nuvem_github",
+    }
 
     itens = sorted(mapa.values(), key=lambda x: x.get("data_evento") or "", reverse=True)
     FEED.write_text(
