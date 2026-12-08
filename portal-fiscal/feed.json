@@ -1,0 +1,31 @@
+{
+  "atualizado_em": "2026-12-08T13:42:25-03:00",
+  "status_fontes": {
+    "STF": {
+      "estado": "indisponivel",
+      "verificado_em": "2026-12-08T13:42:25-03:00",
+      "motivo": "HTTPError"
+    },
+    "STJ": {
+      "estado": "indisponivel",
+      "verificado_em": "2026-12-08T13:42:25-03:00",
+      "motivo": "ParseError"
+    },
+    "Agencia Senado": {
+      "estado": "indisponivel",
+      "verificado_em": "2026-12-08T13:42:25-03:00",
+      "motivo": "ParseError"
+    },
+    "Agencia Camara": {
+      "estado": "indisponivel",
+      "verificado_em": "2026-12-08T13:42:25-03:00",
+      "motivo": "ParseError"
+    },
+    "INLabs": {
+      "estado": "indisponivel",
+      "verificado_em": "2026-12-08T13:42:25-03:00",
+      "motivo": "download_xml_pendente"
+    }
+  },
+  "itens": []
+}
