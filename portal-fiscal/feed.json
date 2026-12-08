@@ -1,65 +1,19 @@
 {
-  "atualizado_em": "2026-12-08T14:57:37-03:00",
+  "atualizado_em": "2026-12-08T15:04:47-03:00",
   "status_fontes": {
-    "Portal NF-e": {
-      "estado": "indisponivel",
-      "verificado_em": "2026-12-08T14:57:37-03:00",
-      "motivo": "URLError: <urlopen error [Errno -5] No address associated with hostname>"
-    },
     "CGIBS": {
       "estado": "ok",
-      "verificado_em": "2026-12-08T14:57:37-03:00"
-    },
-    "SEFAZ-GO": {
-      "estado": "indisponivel",
-      "verificado_em": "2026-12-08T14:57:37-03:00",
-      "motivo": "URLError: <urlopen error [Errno -2] Name or service not known>"
-    },
-    "Camara API": {
-      "estado": "indisponivel",
-      "verificado_em": "2026-12-08T14:57:37-03:00",
-      "motivo": "ValueError: bloqueio_waf_nuvem"
-    },
-    "INLabs": {
-      "estado": "indisponivel",
-      "verificado_em": "2026-12-08T14:57:37-03:00",
-      "motivo": "bloqueado_ip_nuvem_github"
+      "verificado_em": "2026-12-08T15:04:47-03:00"
     }
   },
   "itens": [
     {
-      "chave_unica": "HASH-811118dbd213",
-      "titulo": "CGIBS - Comitê Gestor do IBS",
-      "categoria": "Reforma CBS/IBS",
-      "selo": "NORMA",
-      "data_evento": null,
-      "data_incerta": true,
-      "data_coleta": "2026-12-08",
-      "superada": false,
-      "fonte": "CGIBS",
-      "fontes_secundarias": [],
-      "url": "https://cgibs.gov.br/"
-    },
-    {
-      "chave_unica": "HASH-b187f6830ef0",
-      "titulo": "Programa de conformidade para 2027 reconhece boa-fé do contribuinte na transição da reforma tributária",
-      "categoria": "Reforma CBS/IBS",
-      "selo": "NORMA",
-      "data_evento": null,
-      "data_incerta": true,
-      "data_coleta": "2026-12-08",
-      "superada": false,
-      "fonte": "CGIBS",
-      "fontes_secundarias": [],
-      "url": "https://cgibs.gov.br/programa-de-conformidade-reconhece-boa-fe-do-contribuinte-na-transicao-da-reforma-tributaria"
-    },
-    {
-      "chave_unica": "HASH-98c343f5f4c2",
+      "chave_unica": "HASH-7872be711ee3",
       "titulo": "RFB e CGIBS prorrogam prazo para opção de cooperativas pelo regime específico do IBS e da CBS",
       "categoria": "Reforma CBS/IBS",
       "selo": "NORMA",
-      "data_evento": null,
-      "data_incerta": true,
+      "data_evento": "2026-12-04",
+      "data_incerta": false,
       "data_coleta": "2026-12-08",
       "superada": false,
       "fonte": "CGIBS",
@@ -67,10 +21,49 @@
       "url": "https://cgibs.gov.br/rfb-e-cgibs-prorrogam-ate-15-de-dezembro-prazo-para-opcao-de-cooperativas-pelo-regime-especifico-do-i"
     },
     {
+      "chave_unica": "HASH-6f74e495e17d",
+      "titulo": "Programa de conformidade para 2027 reconhece boa-fé do contribuinte na transição da reforma tributária",
+      "categoria": "Reforma CBS/IBS",
+      "selo": "NORMA",
+      "data_evento": "2026-12-02",
+      "data_incerta": false,
+      "data_coleta": "2026-12-08",
+      "superada": false,
+      "fonte": "CGIBS",
+      "fontes_secundarias": [],
+      "url": "https://cgibs.gov.br/programa-de-conformidade-reconhece-boa-fe-do-contribuinte-na-transicao-da-reforma-tributaria"
+    },
+    {
+      "chave_unica": "HASH-aba98f74a1e7",
+      "titulo": "Editais de Chamamento Público",
+      "categoria": "Reforma CBS/IBS",
+      "selo": "NORMA",
+      "data_evento": null,
+      "data_incerta": true,
+      "data_coleta": "2026-12-08",
+      "superada": false,
+      "fonte": "CGIBS",
+      "fontes_secundarias": [],
+      "url": "https://cgibs.gov.br/editais-de-chamamento-publico"
+    },
+    {
+      "chave_unica": "HASH-cee132f299eb",
+      "titulo": "Ambiente de produção (beta) da DeRE passa a receber os eventos mensais nesta sexta-feira, 04 de dezembro",
+      "categoria": "Reforma CBS/IBS",
+      "selo": "NORMA",
+      "data_evento": null,
+      "data_incerta": true,
+      "data_coleta": "2026-12-08",
+      "superada": false,
+      "fonte": "CGIBS",
+      "fontes_secundarias": [],
+      "url": "https://cgibs.gov.br/ambiente-de-producao-beta-da-dere-passa-a-receber-os-eventos-mensais-nesta-sexta-feira-04-12"
+    },
+    {
       "chave_unica": "HASH-5e40f2b374ce",
       "titulo": "Programa de Conformidade tem como principal meta trazer segurança aos contribuintes, diz Presidente do CGIBS",
       "categoria": "Reforma CBS/IBS",
-      "selo": "NORMA",
+      "selo": "BASTIDOR",
       "data_evento": null,
       "data_incerta": true,
       "data_coleta": "2026-12-08",
