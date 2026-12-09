@@ -1,9 +1,9 @@
 {
-  "atualizado_em": "2026-12-09T08:33:58-03:00",
+  "atualizado_em": "2026-12-09T12:00:48-03:00",
   "status_fontes": {
     "CGIBS": {
       "estado": "ok",
-      "verificado_em": "2026-12-09T08:33:58-03:00"
+      "verificado_em": "2026-12-09T12:00:48-03:00"
     }
   },
   "itens": [
@@ -34,6 +34,19 @@
       "url": "https://cgibs.gov.br/rfb-e-cgibs-prorrogam-ate-15-de-dezembro-prazo-para-opcao-de-cooperativas-pelo-regime-especifico-do-i"
     },
     {
+      "chave_unica": "HASH-a451d193caea",
+      "titulo": "Ambiente de produção (beta) da DeRE passa a receber os eventos mensais nesta sexta-feira, 04 de dezembro",
+      "categoria": "Reforma CBS/IBS",
+      "selo": "NORMA",
+      "data_evento": "2026-12-03",
+      "data_incerta": false,
+      "data_coleta": "2026-12-09",
+      "superada": false,
+      "fonte": "CGIBS",
+      "fontes_secundarias": [],
+      "url": "https://cgibs.gov.br/ambiente-de-producao-beta-da-dere-passa-a-receber-os-eventos-mensais-nesta-sexta-feira-04-12"
+    },
+    {
       "chave_unica": "HASH-6f74e495e17d",
       "titulo": "Programa de conformidade para 2027 reconhece boa-fé do contribuinte na transição da reforma tributária",
       "categoria": "Reforma CBS/IBS",
@@ -58,19 +71,6 @@
       "fonte": "CGIBS",
       "fontes_secundarias": [],
       "url": "https://cgibs.gov.br/editais-de-chamamento-publico"
-    },
-    {
-      "chave_unica": "HASH-cee132f299eb",
-      "titulo": "Ambiente de produção (beta) da DeRE passa a receber os eventos mensais nesta sexta-feira, 04 de dezembro",
-      "categoria": "Reforma CBS/IBS",
-      "selo": "NORMA",
-      "data_evento": null,
-      "data_incerta": true,
-      "data_coleta": "2026-12-09",
-      "superada": false,
-      "fonte": "CGIBS",
-      "fontes_secundarias": [],
-      "url": "https://cgibs.gov.br/ambiente-de-producao-beta-da-dere-passa-a-receber-os-eventos-mensais-nesta-sexta-feira-04-12"
     }
   ]
 }
