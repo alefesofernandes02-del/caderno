@@ -48,8 +48,8 @@
   </div>
 
   <div class="row">
-    <button id="bHoje" class="on">Hoje</button>
-    <button id="bTudo">Tudo</button>
+    <button id="bHoje">Hoje</button>
+    <button id="bTudo" class="on">Tudo</button>
     <input id="busca" placeholder="Buscar palavra ou ato..." style="flex:1;min-width:200px" />
   </div>
   <div class="row" id="cats"></div>
@@ -65,7 +65,8 @@
 </div>
 
 <script>
-let itens=[], modo="hoje", cat="Todas", fonteAtiva="Todas", sel=[];
+const $=id=>document.getElementById(id);
+let itens=[], modo="tudo", cat="Todas", fonteAtiva="Todas", sel=[];
 const diaUtil=(iso)=>{
   if(!iso) return false;
   const ev=new Date(iso+"T12:00:00-03:00"), h=new Date();
@@ -86,7 +87,7 @@ const wrap=(ctx,txt,x,y,w,lh,maxL)=>{
   });
 };
 function baseFiltrada(){
-  const q=document.getElementById("busca").value.trim().toLowerCase();
+  const q=$("busca").value.trim().toLowerCase();
   return itens.filter(i=>{
     if(i.superada) return false;
     if(modo==="hoje" && (i.data_incerta || !diaUtil(i.data_evento))) return false;
@@ -99,7 +100,7 @@ function render(){
   const ativos=itens.filter(i=>!i.superada);
   const fontes=["Todas",...new Set(ativos.map(i=>i.fonte))];
   if(!fontes.includes(fonteAtiva)) fonteAtiva="Todas";
-  document.getElementById("fontes").innerHTML=fontes.map(f=>
+  $("fontes").innerHTML=fontes.map(f=>
     `<button data-fonte="${f}" class="${fonteAtiva===f?"on":""}">${f}</button>`
   ).join("");
   document.querySelectorAll("#fontes button").forEach(b=>b.onclick=()=>{fonteAtiva=b.dataset.fonte; render();});
@@ -107,16 +108,16 @@ function render(){
   const base=baseFiltrada();
   const nomes=["Todas",...new Set(base.map(i=>i.categoria))];
   if(!nomes.includes(cat)) cat="Todas";
-  document.getElementById("cats").innerHTML=nomes.map(n=>{
+  $("cats").innerHTML=nomes.map(n=>{
     const qtd=n==="Todas"?base.length:base.filter(i=>i.categoria===n).length;
     return `<button data-cat="${n}" class="${cat===n?"on":""}">${n} (${qtd})</button>`;
   }).join("");
   document.querySelectorAll("#cats button").forEach(b=>b.onclick=()=>{cat=b.dataset.cat; render();});
-  document.getElementById("bHoje").textContent=`Hoje (${ativos.filter(i=>!i.data_incerta && diaUtil(i.data_evento)).length})`;
-  document.getElementById("bTudo").textContent=`Tudo (${ativos.length})`;
+  $("bHoje").textContent=`Hoje (${ativos.filter(i=>!i.data_incerta && diaUtil(i.data_evento)).length})`;
+  $("bTudo").textContent=`Tudo (${ativos.length})`;
 
   const vis=cat==="Todas"?base:base.filter(i=>i.categoria===cat);
-  const el=document.getElementById("lista");
+  const el=$("lista");
   el.innerHTML=vis.length?"":'<div class="sub">Nenhum item nesta visão.</div>';
   for(const it of vis){
     const travado=it.data_incerta||it.superada, checked=sel.includes(it.chave_unica);
@@ -140,9 +141,9 @@ function render(){
   syncBar();
 }
 function syncBar(){
-  document.getElementById("cnt").textContent=`${sel.length}/3 selecionados`;
-  document.getElementById("bPng").disabled=sel.length!==3;
-  document.getElementById("bCap").disabled=sel.length!==3;
+  $("cnt").textContent=`${sel.length}/3 selecionados`;
+  $("bPng").disabled=sel.length!==3;
+  $("bCap").disabled=sel.length!==3;
 }
 function escolhidos(){ return sel.map(k=>itens.find(i=>i.chave_unica===k)).filter(Boolean); }
 function baixarPng(){
@@ -179,34 +180,47 @@ function baixarPng(){
   ctx.font="500 19px system-ui,Arial"; wrap(ctx,"Bastidor e projeto não valem como norma publicada.",576,1120,432,26,2);
   ctx.fillStyle="#f5f7fa"; ctx.font="800 28px system-ui,Arial"; ctx.fillText("Álefe Sâmeque",54,1256);
   ctx.fillStyle="#cbd5e1"; ctx.font="600 20px system-ui,Arial"; ctx.fillText("Curadoria tributária",54,1288);
-  const ct=document.getElementById("contato").value.trim();
+  const ct=$("contato").value.trim();
   if(ct){
     ctx.fillStyle="#f4c430"; ctx.beginPath(); ctx.roundRect(620,1232,406,62,31); ctx.fill();
     ctx.fillStyle="#0b2242"; ctx.font="800 22px system-ui,Arial"; ctx.fillText(ct.slice(0,30),648,1271);
   }
   const a=document.createElement("a"); a.download=`resumo-3_${maxEv}.png`; a.href=c.toDataURL("image/png"); a.click();
 }
-document.getElementById("bAdd").onclick=()=>{
-  const data_evento=mData.value, titulo=mTit.value.trim();
+$("bAdd").onclick=()=>{
+  const data_evento=$("mData").value, titulo=$("mTit").value.trim();
   if(!data_evento || !titulo) return;
-const chave_unica=(mChave.value.trim()||"MANUAL-"+Date.now()).toUpperCase();
-itens.unshift({chave_unica,titulo,categoria:"Manual",selo:mSelo.value,data_evento,data_incerta:false,superada:false,fonte:mFonte.value.trim()||"Curadoria",url:""});
-mTit.value=""; mChave.value=""; render();
+  const chave_unica=($("mChave").value.trim()||"MANUAL-"+Date.now()).toUpperCase();
+itens.unshift({chave_unica,titulo,categoria:"Manual",selo:$("mSelo").value,data_evento,data_incerta:false,superada:false,fonte:$("mFonte").value.trim()||"Curadoria",url:""});
+$("mTit").value=""; $("mChave").value=""; render();
 };
-document.getElementById("bHoje").onclick=()=>{modo="hoje"; bHoje.classList.add("on"); bTudo.classList.remove("on"); render();};
-document.getElementById("bTudo").onclick=()=>{modo="tudo"; bTudo.classList.add("on"); bHoje.classList.remove("on"); render();};
-document.getElementById("busca").oninput=render;
-document.getElementById("bLimpar").onclick=()=>{sel=[]; render();};
-document.getElementById("bPng").onclick=baixarPng;
-document.getElementById("bCap").onclick=()=>{
+$("bHoje").onclick=()=>{modo="hoje"; $("bHoje").classList.add("on"); $("bTudo").classList.remove("on"); render();};
+$("bTudo").onclick=()=>{modo="tudo"; $("bTudo").classList.add("on"); $("bHoje").classList.remove("on"); render();};
+$("busca").oninput=render;
+$("bLimpar").onclick=()=>{sel=[]; render();};
+$("bPng").onclick=baixarPng;
+$("bCap").onclick=()=>{
 const txt=escolhidos().map((i,n)=>${n+1}) [${i.selo}] ${i.chave_unica} — ${i.titulo}).join("\n")+"\nCuradoria: Álefe Sâmeque";
 navigator.clipboard.writeText(txt);
 };
-fetch("./feed.json?t="+Date.now()).then(r=>r.json()).then(d=>{
+async function carregar(){
+const urls=[
+"githubusercontent.com"+Date.now(),
+"./feed.json?t="+Date.now()
+];
+for(const u of urls){
+try{
+const r=await fetch(u,{cache:"no-store"});
+if(!r.ok) continue;
+const d=await r.json();
 itens=d.itens||[];
-document.getElementById("upd").textContent="Última coleta: "+(d.atualizado_em||"-");
-document.getElementById("status").innerHTML=Object.entries(d.status_fontes||{}).map(([k,v])=>
+$("upd").textContent="Última coleta: "+(d.atualizado_em||"-");
+$("status").innerHTML=Object.entries(d.status_fontes||{}).map(([k,v])=>
 <span class="pill ${v.estado==="ok"?"ok":"bad"}">${k}: ${v.estado}</span>).join("");
 render();
-}).catch(()=>{ document.getElementById("upd").textContent="Erro ao ler ./feed.json"; });
-
+return;
+}catch(e){}
+}
+$("upd").textContent="Falha ao ler feed.json";
+}
+carregar();
