@@ -5,273 +5,208 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Curadoria Fiscal</title>
   <style>
-    *{box-sizing:border-box}
-    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:#f3f5f4;color:#14241d}
-    header{background:#0d3b2e;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
-    header strong{font-size:18px}
-    header small{color:#cde3da;font-size:12px}
-    .faixa{background:#d99b1e;color:#1b1605;padding:9px 18px;font-size:13px;font-weight:700;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    .faixa a{color:#1b1605}
-    .wrap{max-width:1160px;margin:0 auto;padding:18px 16px 104px}
-    .tabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px;margin-bottom:14px}
-    .tab{background:#fff;border:1px solid #dbe3df;border-radius:12px;padding:12px 14px;text-align:left;cursor:pointer;color:#14241d}
-    .tab b{display:block;font-size:24px;line-height:1.1;margin-bottom:4px}
-    .tab span{font-size:12px;color:#4b5d55}
-    .tab.on{border:2px solid #0d3b2e;background:#eaf3ef}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:#0b2242;color:#f5f7fa}
+    .wrap{max-width:1040px;margin:0 auto;padding:20px 16px 104px}
+    h1{margin:0 0 4px;font-size:22px}
+    h1 span{color:#f4c430}
+    .sub{font-size:13px;color:#cbd5e1;margin-bottom:12px}
     .row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
-    input,select{border:1px solid #cbd5d1;border-radius:10px;padding:9px 11px;background:#fff;color:#14241d;font-size:13px}
-    button,a.lnk{border:1px solid #dbe3df;border-radius:999px;padding:7px 13px;font-weight:700;cursor:pointer;background:#fff;color:#243830;text-decoration:none;font-size:12px}
-    button.on{background:#d99b1e;border-color:#d99b1e;color:#1b1605}
-    button.verde{background:#0d3b2e;border-color:#0d3b2e;color:#fff;border-radius:10px;padding:9px 14px}
+    button{border:0;border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer;background:#163866;color:#f5f7fa;font-size:13px}
+    button.on{background:#f4c430;color:#0b2242}
     button:disabled{opacity:.45;cursor:not-allowed}
-    .status{font-size:12px;color:#4b5d55;margin-bottom:12px;display:flex;gap:8px;flex-wrap:wrap}
-    .pill{background:#fff;border:1px solid #dbe3df;border-radius:999px;padding:3px 9px}
-    .ok{color:#166534}.bad{color:#b91c1c}
-    .box{background:#fff;border:1px solid #dbe3df;border-radius:12px;padding:10px;margin-bottom:14px}
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
-    .card{background:#fff;border:1px solid #dbe3df;border-radius:14px;padding:15px;display:grid;gap:8px}
-    .top{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:11px;color:#5b6e66}
-    .tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-    .cat{font-weight:800;color:#0d3b2e;text-transform:uppercase}
-    .selo{padding:2px 8px;border-radius:999px;font-weight:800;background:#d99b1e;color:#1b1605}
-    .selo.BASTIDOR{background:#e2e8f0;color:#334155}.selo.JULGAMENTO{background:#fde68a}.selo.PROJETO{background:#dbeafe;color:#1e3a8a}
-    .tit{font-weight:800;font-size:15px;line-height:1.35}
-    .foot-card{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:#5b6e66;border-top:1px solid #eef2f0;padding-top:8px}
-    .bar-fixa{position:fixed;left:0;right:0;bottom:0;background:#0d3b2e;color:#fff;padding:10px 16px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
-    .bar-fixa input{background:#154c3c;border-color:#266854;color:#fff}
-    .bar-fixa input::placeholder{color:#b9d6ca}
+    .pill{font-size:12px;padding:4px 9px;border-radius:999px;background:#13345e}
+    .ok{color:#86efac}.bad{color:#fca5a5}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+    .card{background:#f5f7fa;color:#0f172a;border-radius:14px;padding:14px;display:grid;gap:8px}
+    .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px;color:#334155}
+    .selo{padding:2px 8px;border-radius:999px;font-weight:800;color:#fff;background:#0b2242}
+    .selo.BASTIDOR{background:#475569}.selo.JULGAMENTO{background:#b45309}.selo.PROJETO{background:#1d4ed8}
+    .tit{font-weight:800;font-size:15px;line-height:1.3}
+    input,select{border-radius:8px;border:1px solid #334155;padding:8px 10px;background:#0f294d;color:#f5f7fa}
+    .box{background:#102b52;border-radius:12px;padding:12px;margin-bottom:14px}
+    .foot{position:fixed;left:0;right:0;bottom:0;background:#081931;border-top:1px solid #1e3a5f;padding:10px 16px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
   </style>
 </head>
 <body>
-<header>
-  <strong>Curadoria Fiscal</strong>
-  <small id="upd">Álefe Sâmeque · Carregando feed.json...</small>
-</header>
-<div class="faixa">
-  <span id="destaque">Sem destaque verificado ainda.</span>
-  <a id="destLink" href="#" target="_blank" rel="noopener" style="display:none">Ver matéria -></a>
-</div>
-
 <div class="wrap">
-  <div class="tabs" id="tabs"></div>
-
-  <div class="row">
-    <input id="busca" placeholder="Buscar por palavra-chave ou ato..." style="flex:1;min-width:220px" />
-    <button id="bBol" class="verde">Gerar Boletim Diário p/ WhatsApp &amp; Teams</button>
-  </div>
-
-  <div class="row" id="periodos">
-    <button data-p="hoje" class="on">Hoje</button>
-    <button data-p="7">7 dias</button>
-    <button data-p="30">30 dias</button>
-    <button data-p="tudo">Tudo</button>
-  </div>
-
-  <div class="status" id="status"></div>
-
-  <div class="row">
-    <a class="lnk" href="https://in.gov.br" target="_blank" rel="noopener">INLabs / DOU</a>
-    <a class="lnk" href="https://planalto.gov.br" target="_blank" rel="noopener">Planalto</a>
-    <a class="lnk" href="https://fazenda.gov.br" target="_blank" rel="noopener">Portal NF-e</a>
-    <a class="lnk" href="https://www.gov.br" target="_blank" rel="noopener">NFS-e</a>
-    <a class="lnk" href="http://rfb.gov.br" target="_blank" rel="noopener">SPED</a>
-    <a class="lnk" href="https://fazenda.gov.br" target="_blank" rel="noopener">CONFAZ</a>
-    <a class="lnk" href="https://fazenda.gov.br" target="_blank" rel="noopener">RFB / SIJUT2</a>
-    <a class="lnk" href="https://receita.go.gov.br" target="_blank" rel="noopener">SEFAZ-GO</a>
-    <a class="lnk" href="https://stf.jus.br" target="_blank" rel="noopener">STF</a>
-    <a class="lnk" href="https://stj.jus.br" target="_blank" rel="noopener">STJ</a>
-    <a class="lnk" href="https://www.gov.br" target="_blank" rel="noopener">ANP</a>
-    <a class="lnk" href="https://www.gov.br" target="_blank" rel="noopener">ANEEL</a>
-  </div>
+  <h1>Curadoria <span>Fiscal</span></h1>
+  <div class="sub" id="upd">Carregando feed.json...</div>
+  <div class="row" id="status"></div>
+  <div class="row" id="fontes"></div>
 
   <div class="box">
     <div class="row" style="margin-bottom:0">
-      <select id="mCat"></select>
-      <select id="mSelo"><option>NORMA</option><option>JULGAMENTO</option><option>PROJETO</option><option>BASTIDOR</option></select>
+      <select id="mSelo">
+        <option>NORMA</option><option>JULGAMENTO</option><option>PROJETO</option><option>BASTIDOR</option>
+      </select>
       <input id="mData" type="date" />
-      <input id="mChave" placeholder="Ex.: NT-2025.002-1.60" style="width:160px" />
-      <input id="mFonte" placeholder="Fonte" style="width:120px" />
-      <input id="mTit" placeholder="Achado manual (entra na sessão)" style="flex:1;min-width:200px" />
+      <input id="mChave" placeholder="Ex.: NT-2025.002-1.60" style="width:165px" />
+      <input id="mFonte" placeholder="Fonte (ex.: SEFAZ-GO)" style="width:155px" />
+      <input id="mTit" placeholder="Achado manual para entrar no resumo de 3" style="flex:1;min-width:220px" />
       <button id="bAdd" class="on">Adicionar</button>
     </div>
   </div>
 
+  <div class="row">
+    <button id="bHoje" class="on">Hoje</button>
+    <button id="bTudo">Tudo</button>
+    <input id="busca" placeholder="Buscar palavra ou ato..." style="flex:1;min-width:200px" />
+  </div>
+  <div class="row" id="cats"></div>
   <div class="grid" id="lista"></div>
 </div>
 
-<div class="bar-fixa">
-  <span id="cnt">0/3 no resumo PNG</span>
+<div class="foot">
+  <span id="cnt">0/3 selecionados</span>
   <input id="contato" placeholder="Contato público (opcional)" />
   <button id="bPng" class="on" disabled>Baixar Resumo (3)</button>
+  <button id="bCap" disabled>Copiar legenda</button>
   <button id="bLimpar">Limpar</button>
 </div>
 
 <script>
-const ABAS = [
-  "Reforma CBS/IBS",
-  "NT Tecnica NF-e/NFC-e",
-  "Usina & Agro",
-  "Energia Eletrica",
-  "STF/STJ/TST",
-  "Goias / SEFAZ-GO",
-  "Departamento Pessoal / eSocial",
-  "Saude & Regulatorio (ANVISA)",
-  "Diario Oficial da Uniao"
-];
-document.getElementById("mCat").innerHTML = ABAS.map(a => `<option>${a}</option>`).join("");
-
-let itens = [], aba = "Todas", periodo = "hoje", sel = [];
-const fmt = (iso) => iso ? iso.split("-").reverse().join("/") : "Data não confirmada";
-const dentroPeriodo = (it) => {
-  if (periodo === "tudo") return true;
-  if (it.data_incerta || !it.data_evento) return false;
-  const ev = new Date(it.data_evento + "T12:00:00-03:00");
-  const h = new Date();
-  const maxH = periodo === "hoje" ? (h.getDay() === 1 ? 72 : 36) : Number(periodo) * 24;
-  return (h - ev) <= maxH * 3600e3 && (h - ev) >= -12 * 3600e3;
+let itens=[], modo="hoje", cat="Todas", fonteAtiva="Todas", sel=[];
+const diaUtil=(iso)=>{
+  if(!iso) return false;
+  const ev=new Date(iso+"T12:00:00-03:00"), h=new Date();
+  const maxH=(h.getDay()===1?72:36)*3600e3;
+  return (h-ev)<=maxH && (h-ev)>=-12*3600e3;
 };
-const wrap = (ctx, txt, x, y, w, lh, maxL) => {
-  let line = "", lines = [];
-  for (const word of txt.split(/\s+/)) {
-    const test = line ? line + " " + word : word;
-    if (ctx.measureText(test).width > w && line) { lines.push(line); line = word; } else line = test;
+const fmt=(iso)=>iso?iso.split("-").reverse().join("/"):"Data não confirmada";
+const wrap=(ctx,txt,x,y,w,lh,maxL)=>{
+  let line="", lines=[];
+  for(const word of txt.split(/\s+/)){
+    const test=line?line+" "+word:word;
+    if(ctx.measureText(test).width>w && line){ lines.push(line); line=word; } else line=test;
   }
-  if (line) lines.push(line);
-  lines.slice(0, maxL).forEach((l, i) => {
-    if (i === maxL - 1 && lines.length > maxL) l = l.slice(0, -3) + "...";
-    ctx.fillText(l, x, y + i * lh);
+  if(line) lines.push(line);
+  lines.slice(0,maxL).forEach((l,i)=>{
+    if(i===maxL-1 && lines.length>maxL) l=l.slice(0,-3)+"...";
+    ctx.fillText(l,x,y+i*lh);
   });
 };
-function filtradosSemAba() {
-  const q = document.getElementById("busca").value.trim().toLowerCase();
-  return itens.filter(i => {
-    if (i.superada || !dentroPeriodo(i)) return false;
-    if (q && !`${i.titulo} ${i.chave_unica} ${i.fonte}`.toLowerCase().includes(q)) return false;
+function baseFiltrada(){
+  const q=document.getElementById("busca").value.trim().toLowerCase();
+  return itens.filter(i=>{
+    if(i.superada) return false;
+    if(modo==="hoje" && (i.data_incerta || !diaUtil(i.data_evento))) return false;
+    if(fonteAtiva!=="Todas" && i.fonte!==fonteAtiva) return false;
+    if(q && !`${i.titulo} ${i.chave_unica} ${i.fonte}`.toLowerCase().includes(q)) return false;
     return true;
   });
 }
-function render() {
-  const base = filtradosSemAba();
-  const cardsAba = [
-    `<button class="tab ${aba === "Todas" ? "on" : ""}" data-aba="Todas"><b>${base.length}</b><span>Todas as abas</span></button>`,
-    ...ABAS.map(nome => {
-      const qtd = base.filter(i => i.categoria === nome).length;
-      return `<button class="tab ${aba === nome ? "on" : ""}" data-aba="${nome}"><b>${qtd}</b><span>${nome}</span></button>`;
-    })
-  ];
-  document.getElementById("tabs").innerHTML = cardsAba.join("");
-  document.querySelectorAll(".tab").forEach(b => b.onclick = () => { aba = b.dataset.aba; render(); });
+function render(){
+  const ativos=itens.filter(i=>!i.superada);
+  const fontes=["Todas",...new Set(ativos.map(i=>i.fonte))];
+  if(!fontes.includes(fonteAtiva)) fonteAtiva="Todas";
+  document.getElementById("fontes").innerHTML=fontes.map(f=>
+    `<button data-fonte="${f}" class="${fonteAtiva===f?"on":""}">${f}</button>`
+  ).join("");
+  document.querySelectorAll("#fontes button").forEach(b=>b.onclick=()=>{fonteAtiva=b.dataset.fonte; render();});
 
-  const vis = aba === "Todas" ? base : base.filter(i => i.categoria === aba);
-  const el = document.getElementById("lista");
-  el.innerHTML = vis.length ? "" : '<div class="status">Nenhum item nesta janela. Clique em 7 dias, 30 dias ou Tudo.</div>';
-  for (const it of vis) {
-    const travado = it.data_incerta || it.superada, checked = sel.includes(it.chave_unica);
-    const card = document.createElement("div"); card.className = "card";
-    card.innerHTML = `
-      <div class="top">
-        <div class="tags"><span class="cat">${it.categoria}</span><span class="selo ${it.selo}">${it.selo}</span></div>
-        <span>${fmt(it.data_evento)}</span>
+  const base=baseFiltrada();
+  const nomes=["Todas",...new Set(base.map(i=>i.categoria))];
+  if(!nomes.includes(cat)) cat="Todas";
+  document.getElementById("cats").innerHTML=nomes.map(n=>{
+    const qtd=n==="Todas"?base.length:base.filter(i=>i.categoria===n).length;
+    return `<button data-cat="${n}" class="${cat===n?"on":""}">${n} (${qtd})</button>`;
+  }).join("");
+  document.querySelectorAll("#cats button").forEach(b=>b.onclick=()=>{cat=b.dataset.cat; render();});
+  document.getElementById("bHoje").textContent=`Hoje (${ativos.filter(i=>!i.data_incerta && diaUtil(i.data_evento)).length})`;
+  document.getElementById("bTudo").textContent=`Tudo (${ativos.length})`;
+
+  const vis=cat==="Todas"?base:base.filter(i=>i.categoria===cat);
+  const el=document.getElementById("lista");
+  el.innerHTML=vis.length?"":'<div class="sub">Nenhum item nesta visão.</div>';
+  for(const it of vis){
+    const travado=it.data_incerta||it.superada, checked=sel.includes(it.chave_unica);
+    const card=document.createElement("div"); card.className="card";
+    card.innerHTML=`
+      <div class="meta">
+        <label><input type="checkbox" ${checked?"checked":""} ${travado?"disabled":""}> selecionar</label>
+        <span class="selo ${it.selo}">${it.selo}</span>
+        <strong>${fmt(it.data_evento)}</strong>
+        <span>${it.chave_unica}</span>
       </div>
       <div class="tit">${it.titulo}</div>
-      <div class="top"><span>${it.chave_unica}</span><label><input type="checkbox" ${checked ? "checked" : ""} ${travado ? "disabled" : ""}> resumo (3)</label></div>
-      <div class="foot-card">
-        <span>Fonte: ${it.fonte}</span>
-        <div>
-          ${it.url ? `<a class="lnk" href="${it.url}" target="_blank" rel="noopener">Abrir</a>` : ""}
-          <button data-cp="${it.chave_unica}">Copiar Card p/ Teams</button>
-        </div>
-      </div>`;
-    card.querySelector("input").onchange = (e) => {
-if (e.target.checked) { if (sel.length >= 3) { e.target.checked = false; return; } sel.push(it.chave_unica); }
-else sel = sel.filter(k => k !== it.chave_unica);
-syncBar();
+      <div class="meta"><span>${it.categoria} · ${it.fonte}</span>${it.url?`<a href="${it.url}" target="_blank" rel="noopener">Fonte</a>`:""}</div>`;
+    card.querySelector("input").onchange=(e)=>{
+      if(e.target.checked){ if(sel.length>=3){ e.target.checked=false; return; } sel.push(it.chave_unica); }
+      else sel=sel.filter(k=>k!==it.chave_unica);
+      syncBar();
+    };
+    el.appendChild(card);
+  }
+  syncBar();
+}
+function syncBar(){
+  document.getElementById("cnt").textContent=`${sel.length}/3 selecionados`;
+  document.getElementById("bPng").disabled=sel.length!==3;
+  document.getElementById("bCap").disabled=sel.length!==3;
+}
+function escolhidos(){ return sel.map(k=>itens.find(i=>i.chave_unica===k)).filter(Boolean); }
+function baixarPng(){
+  const list=escolhidos(); if(list.length!==3) return;
+  const c=document.createElement("canvas"); c.width=1080; c.height=1350;
+  const ctx=c.getContext("2d");
+  const g=ctx.createLinearGradient(0,0,0,1350); g.addColorStop(0,"#0b2242"); g.addColorStop(1,"#13345e");
+  ctx.fillStyle=g; ctx.fillRect(0,0,1080,1350);
+  ctx.fillStyle="#f4c430"; ctx.fillRect(54,54,10,92);
+  ctx.fillStyle="#f5f7fa"; ctx.font="800 42px system-ui,Arial"; ctx.fillText("RESUMO FISCAL",82,96);
+  ctx.fillStyle="#f4c430"; ctx.fillText("3 PONTOS DO DIA",82,142);
+  const maxEv=list.map(i=>i.data_evento).sort().pop();
+  ctx.fillStyle="#cbd5e1"; ctx.font="600 22px system-ui,Arial"; ctx.fillText("Referência real: "+fmt(maxEv),82,178);
+  ctx.fillStyle="#f4c430"; ctx.fillRect(54,202,972,56);
+  ctx.fillStyle="#0b2242"; ctx.font="800 23px system-ui,Arial";
+  ctx.fillText("Curadoria objetiva: separe norma vigente de bastidor antes de repassar.",76,238);
+  list.forEach((it,idx)=>{
+    const y=286+idx*250;
+    ctx.fillStyle="#f5f7fa"; ctx.beginPath(); ctx.roundRect(54,y,972,226,18); ctx.fill();
+    ctx.fillStyle="#0b2242"; ctx.font="800 20px system-ui,Arial";
+    ctx.fillText(`${idx+1}. ${it.selo}  ·  ${fmt(it.data_evento)}  ·  ${it.chave_unica}`,80,y+42);
+    ctx.fillStyle="#0f172a"; ctx.font="700 27px system-ui,Arial";
+    wrap(ctx,it.titulo,80,y+86,920,36,3);
+    ctx.fillStyle="#475569"; ctx.font="600 19px system-ui,Arial";
+    ctx.fillText("Fonte: "+it.fonte,80,y+202);
+  });
+  ctx.fillStyle="#ecfdf5"; ctx.fillRect(54,1054,474,132);
+  ctx.fillStyle="#16a34a"; ctx.fillRect(54,1054,8,132);
+  ctx.fillStyle="#0f172a"; ctx.font="800 21px system-ui,Arial"; ctx.fillText("Como usar",78,1088);
+  ctx.font="500 19px system-ui,Arial"; wrap(ctx,"Confira o ato na fonte antes de mexer em ERP ou orientação.",78,1120,432,26,2);
+  ctx.fillStyle="#fef2f2"; ctx.fillRect(552,1054,474,132);
+  ctx.fillStyle="#dc2626"; ctx.fillRect(552,1054,8,132);
+  ctx.fillStyle="#0f172a"; ctx.font="800 21px system-ui,Arial"; ctx.fillText("Cuidado",576,1088);
+  ctx.font="500 19px system-ui,Arial"; wrap(ctx,"Bastidor e projeto não valem como norma publicada.",576,1120,432,26,2);
+  ctx.fillStyle="#f5f7fa"; ctx.font="800 28px system-ui,Arial"; ctx.fillText("Álefe Sâmeque",54,1256);
+  ctx.fillStyle="#cbd5e1"; ctx.font="600 20px system-ui,Arial"; ctx.fillText("Curadoria tributária",54,1288);
+  const ct=document.getElementById("contato").value.trim();
+  if(ct){
+    ctx.fillStyle="#f4c430"; ctx.beginPath(); ctx.roundRect(620,1232,406,62,31); ctx.fill();
+    ctx.fillStyle="#0b2242"; ctx.font="800 22px system-ui,Arial"; ctx.fillText(ct.slice(0,30),648,1271);
+  }
+  const a=document.createElement("a"); a.download=`resumo-3_${maxEv}.png`; a.href=c.toDataURL("image/png"); a.click();
+}
+document.getElementById("bAdd").onclick=()=>{
+  const data_evento=mData.value, titulo=mTit.value.trim();
+  if(!data_evento || !titulo) return;
+const chave_unica=(mChave.value.trim()||"MANUAL-"+Date.now()).toUpperCase();
+itens.unshift({chave_unica,titulo,categoria:"Manual",selo:mSelo.value,data_evento,data_incerta:false,superada:false,fonte:mFonte.value.trim()||"Curadoria",url:""});
+mTit.value=""; mChave.value=""; render();
 };
-card.querySelector("[data-cp]").onclick = () => {
-navigator.clipboard.writeText([${it.selo}] ${it.titulo}\n${it.chave_unica} · ${fmt(it.data_evento)} · ${it.fonte}\n${it.url || ""});
-};
-el.appendChild(card);
-}
-syncBar();
-}
-function syncBar() {
-document.getElementById("cnt").textContent = ${sel.length}/3 no resumo PNG;
-document.getElementById("bPng").disabled = sel.length !== 3;
-}
-function baixarPng() {
-const list = sel.map(k => itens.find(i => i.chave_unica === k)).filter(Boolean);
-if (list.length !== 3) return;
-const c = document.createElement("canvas"); c.width = 1080; c.height = 1350;
-const ctx = c.getContext("2d");
-const g = ctx.createLinearGradient(0, 0, 0, 1350); g.addColorStop(0, "#0b2242"); g.addColorStop(1, "#13345e");
-ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1350);
-ctx.fillStyle = "#f4c430"; ctx.fillRect(54, 54, 10, 92);
-ctx.fillStyle = "#f5f7fa"; ctx.font = "800 42px system-ui,Arial"; ctx.fillText("RESUMO FISCAL", 82, 96);
-ctx.fillStyle = "#f4c430"; ctx.fillText("3 PONTOS DO DIA", 82, 142);
-const maxEv = list.map(i => i.data_evento).sort().pop();
-ctx.fillStyle = "#cbd5e1"; ctx.font = "600 22px system-ui,Arial"; ctx.fillText("Referência real: " + fmt(maxEv), 82, 178);
-ctx.fillStyle = "#f4c430"; ctx.fillRect(54, 202, 972, 56);
-ctx.fillStyle = "#0b2242"; ctx.font = "800 23px system-ui,Arial";
-ctx.fillText("Curadoria objetiva: separe norma vigente de bastidor antes de repassar.", 76, 238);
-list.forEach((it, idx) => {
-const y = 286 + idx * 250;
-ctx.fillStyle = "#f5f7fa"; ctx.beginPath(); ctx.roundRect(54, y, 972, 226, 18); ctx.fill();
-ctx.fillStyle = "#0b2242"; ctx.font = "800 20px system-ui,Arial";
-ctx.fillText(${idx + 1}. ${it.selo}  ·  ${fmt(it.data_evento)}  ·  ${it.chave_unica}, 80, y + 42);
-ctx.fillStyle = "#0f172a"; ctx.font = "700 27px system-ui,Arial";
-wrap(ctx, it.titulo, 80, y + 86, 920, 36, 3);
-ctx.fillStyle = "#475569"; ctx.font = "600 19px system-ui,Arial";
-ctx.fillText("Fonte: " + it.fonte, 80, y + 202);
-});
-ctx.fillStyle = "#ecfdf5"; ctx.fillRect(54, 1054, 474, 132);
-ctx.fillStyle = "#16a34a"; ctx.fillRect(54, 1054, 8, 132);
-ctx.fillStyle = "#0f172a"; ctx.font = "800 21px system-ui,Arial"; ctx.fillText("Como usar", 78, 1088);
-ctx.font = "500 19px system-ui,Arial"; wrap(ctx, "Confira o ato na fonte antes de mexer em ERP ou orientação.", 78, 1120, 432, 26, 2);
-ctx.fillStyle = "#fef2f2"; ctx.fillRect(552, 1054, 474, 132);
-ctx.fillStyle = "#dc2626"; ctx.fillRect(552, 1054, 8, 132);
-ctx.fillStyle = "#0f172a"; ctx.font = "800 21px system-ui,Arial"; ctx.fillText("Cuidado", 576, 1088);
-ctx.font = "500 19px system-ui,Arial"; wrap(ctx, "Bastidor e projeto não valem como norma publicada.", 576, 1120, 432, 26, 2);
-ctx.fillStyle = "#f5f7fa"; ctx.font = "800 28px system-ui,Arial"; ctx.fillText("Álefe Sâmeque", 54, 1256);
-ctx.fillStyle = "#cbd5e1"; ctx.font = "600 20px system-ui,Arial"; ctx.fillText("Curadoria tributária", 54, 1288);
-const ct = document.getElementById("contato").value.trim();
-if (ct) {
-ctx.fillStyle = "#f4c430"; ctx.beginPath(); ctx.roundRect(620, 1232, 406, 62, 31); ctx.fill();
-ctx.fillStyle = "#0b2242"; ctx.font = "800 22px system-ui,Arial"; ctx.fillText(ct.slice(0, 30), 648, 1271);
-}
-const a = document.createElement("a"); a.download = resumo-3_${maxEv}.png; a.href = c.toDataURL("image/png"); a.click();
-}
-document.querySelectorAll("#periodos button").forEach(b => b.onclick = () => {
-document.querySelectorAll("#periodos button").forEach(x => x.classList.remove("on"));
-b.classList.add("on"); periodo = b.dataset.p; render();
-});
-document.getElementById("busca").oninput = render;
-document.getElementById("bLimpar").onclick = () => { sel = []; render(); };
-document.getElementById("bPng").onclick = baixarPng;
-document.getElementById("bAdd").onclick = () => {
-const data_evento = mData.value, titulo = mTit.value.trim();
-if (!data_evento || !titulo) return;
-const chave_unica = (mChave.value.trim() || "MANUAL-" + Date.now()).toUpperCase();
-itens.unshift({ chave_unica, titulo, categoria: mCat.value, selo: mSelo.value, data_evento, data_incerta: false, superada: false, fonte: mFonte.value.trim() || "Curadoria", url: "" });
-mTit.value = ""; mChave.value = ""; render();
-};
-document.getElementById("bBol").onclick = () => {
-const ordem = { NORMA: 1, JULGAMENTO: 2, PROJETO: 3, BASTIDOR: 4 };
-const lista = itens.filter(i => !i.superada && !i.data_incerta)
-.sort((a, b) => (ordem[a.selo] || 9) - (ordem[b.selo] || 9)).slice(0, 8);
-const pronto = lista.filter(i => i.selo === "NORMA").map(i => - [${i.selo}] ${i.chave_unica} (${fmt(i.data_evento)}): ${i.titulo});
-const aviso = lista.filter(i => i.selo !== "NORMA").map(i => - [${i.selo}] ${i.chave_unica} (${fmt(i.data_evento)}): ${i.titulo});
-const txt = Pronto para repassar\n${pronto.join("\n") || "- Nada hoje"}\n\nAinda não virou regra\n${aviso.join("\n") || "- Nada hoje"}\n\nCuradoria: Álefe Sâmeque;
+document.getElementById("bHoje").onclick=()=>{modo="hoje"; bHoje.classList.add("on"); bTudo.classList.remove("on"); render();};
+document.getElementById("bTudo").onclick=()=>{modo="tudo"; bTudo.classList.add("on"); bHoje.classList.remove("on"); render();};
+document.getElementById("busca").oninput=render;
+document.getElementById("bLimpar").onclick=()=>{sel=[]; render();};
+document.getElementById("bPng").onclick=baixarPng;
+document.getElementById("bCap").onclick=()=>{
+const txt=escolhidos().map((i,n)=>${n+1}) [${i.selo}] ${i.chave_unica} — ${i.titulo}).join("\n")+"\nCuradoria: Álefe Sâmeque";
 navigator.clipboard.writeText(txt);
 };
-fetch("./feed.json?t=" + Date.now()).then(r => r.json()).then(d => {
-itens = d.itens || [];
-document.getElementById("upd").textContent = "Álefe Sâmeque · Atualizado em " + (d.atualizado_em || "-");
-document.getElementById("status").innerHTML = Object.entries(d.status_fontes || {}).map(([k, v]) =>
-<span class="pill ${v.estado === "ok" ? "ok" : "bad"}">${k}: ${v.estado}</span>).join("");
-const top = itens.find(i => !i.superada && !i.data_incerta);
-if (top) {
-document.getElementById("destaque").textContent = [${top.categoria}] ${top.titulo};
-if (top.url) { destLink.href = top.url; destLink.style.display = "inline"; }
-}
+fetch("./feed.json?t="+Date.now()).then(r=>r.json()).then(d=>{
+itens=d.itens||[];
+document.getElementById("upd").textContent="Última coleta: "+(d.atualizado_em||"-");
+document.getElementById("status").innerHTML=Object.entries(d.status_fontes||{}).map(([k,v])=>
+<span class="pill ${v.estado==="ok"?"ok":"bad"}">${k}: ${v.estado}</span>).join("");
 render();
-}).catch(() => { document.getElementById("upd").textContent = "Erro ao ler ./feed.json"; });
+}).catch(()=>{ document.getElementById("upd").textContent="Erro ao ler ./feed.json"; });
+
