@@ -1,12 +1,25 @@
 {
-  "atualizado_em": "2026-12-08T16:58:09-03:00",
+  "atualizado_em": "2026-12-09T08:33:58-03:00",
   "status_fontes": {
     "CGIBS": {
       "estado": "ok",
-      "verificado_em": "2026-12-08T16:58:09-03:00"
+      "verificado_em": "2026-12-09T08:33:58-03:00"
     }
   },
   "itens": [
+    {
+      "chave_unica": "HASH-c0f0fc114cd7",
+      "titulo": "Na 7ª edição da ACONCARF Itinerante, CGIBS debate contencioso do IBS e da CBS no contexto da reforma tributária",
+      "categoria": "Reforma CBS/IBS",
+      "selo": "NORMA",
+      "data_evento": "2026-12-08",
+      "data_incerta": false,
+      "data_coleta": "2026-12-09",
+      "superada": false,
+      "fonte": "CGIBS",
+      "fontes_secundarias": [],
+      "url": "https://cgibs.gov.br/cgibs-debate-contencioso-do-ibs-e-cbs-durante-7-edicao-da-aconcarf-itinerante"
+    },
     {
       "chave_unica": "HASH-7872be711ee3",
       "titulo": "RFB e CGIBS prorrogam prazo para opção de cooperativas pelo regime específico do IBS e da CBS",
@@ -14,7 +27,7 @@
       "selo": "NORMA",
       "data_evento": "2026-12-04",
       "data_incerta": false,
-      "data_coleta": "2026-12-08",
+      "data_coleta": "2026-12-09",
       "superada": false,
       "fonte": "CGIBS",
       "fontes_secundarias": [],
@@ -27,7 +40,7 @@
       "selo": "NORMA",
       "data_evento": "2026-12-02",
       "data_incerta": false,
-      "data_coleta": "2026-12-08",
+      "data_coleta": "2026-12-09",
       "superada": false,
       "fonte": "CGIBS",
       "fontes_secundarias": [],
@@ -40,7 +53,7 @@
       "selo": "NORMA",
       "data_evento": null,
       "data_incerta": true,
-      "data_coleta": "2026-12-08",
+      "data_coleta": "2026-12-09",
       "superada": false,
       "fonte": "CGIBS",
       "fontes_secundarias": [],
@@ -53,24 +66,11 @@
       "selo": "NORMA",
       "data_evento": null,
       "data_incerta": true,
-      "data_coleta": "2026-12-08",
+      "data_coleta": "2026-12-09",
       "superada": false,
       "fonte": "CGIBS",
       "fontes_secundarias": [],
       "url": "https://cgibs.gov.br/ambiente-de-producao-beta-da-dere-passa-a-receber-os-eventos-mensais-nesta-sexta-feira-04-12"
-    },
-    {
-      "chave_unica": "HASH-5e40f2b374ce",
-      "titulo": "Programa de Conformidade tem como principal meta trazer segurança aos contribuintes, diz Presidente do CGIBS",
-      "categoria": "Reforma CBS/IBS",
-      "selo": "BASTIDOR",
-      "data_evento": null,
-      "data_incerta": true,
-      "data_coleta": "2026-12-08",
-      "superada": false,
-      "fonte": "CGIBS",
-      "fontes_secundarias": [],
-      "url": "https://cgibs.gov.br/plano-nacional-de-conformidade-tributaria-tem-como-principal-meta-trazer-seguranca-aos-contribuintes-diz-presidente-do-cgibs"
     }
   ]
 }
