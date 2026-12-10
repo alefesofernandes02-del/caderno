@@ -1,12 +1,25 @@
 {
-  "atualizado_em": "2026-12-10T14:57:18-03:00",
+  "atualizado_em": "2026-12-10T17:18:28-03:00",
   "status_fontes": {
     "CGIBS": {
       "estado": "ok",
-      "verificado_em": "2026-12-10T14:57:18-03:00"
+      "verificado_em": "2026-12-10T17:18:28-03:00"
     }
   },
   "itens": [
+    {
+      "chave_unica": "HASH-1b6d32c3c971",
+      "titulo": "CGIBS e Receita Federal disponibilizam nos ambientes da DeRE os códigos de tributação da versão 1.4.0",
+      "categoria": "Reforma CBS/IBS",
+      "selo": "NORMA",
+      "data_evento": "2026-12-10",
+      "data_incerta": false,
+      "data_coleta": "2026-12-10",
+      "superada": false,
+      "fonte": "CGIBS",
+      "fontes_secundarias": [],
+      "url": "https://cgibs.gov.br/cgibs-e-receita-federal-disponibilizam-nos-ambientes-da-dere-os-codigos-de-tributacao-da-versao-1-4-0"
+    },
     {
       "chave_unica": "HASH-c0f0fc114cd7",
       "titulo": "Na 7ª edição da ACONCARF Itinerante, CGIBS debate contencioso do IBS e da CBS no contexto da reforma tributária",
@@ -32,19 +45,6 @@
       "fonte": "CGIBS",
       "fontes_secundarias": [],
       "url": "https://cgibs.gov.br/rfb-e-cgibs-prorrogam-ate-15-de-dezembro-prazo-para-opcao-de-cooperativas-pelo-regime-especifico-do-i"
-    },
-    {
-      "chave_unica": "HASH-a451d193caea",
-      "titulo": "Ambiente de produção (beta) da DeRE passa a receber os eventos mensais nesta sexta-feira, 04 de dezembro",
-      "categoria": "Reforma CBS/IBS",
-      "selo": "NORMA",
-      "data_evento": "2026-12-03",
-      "data_incerta": false,
-      "data_coleta": "2026-12-10",
-      "superada": false,
-      "fonte": "CGIBS",
-      "fontes_secundarias": [],
-      "url": "https://cgibs.gov.br/ambiente-de-producao-beta-da-dere-passa-a-receber-os-eventos-mensais-nesta-sexta-feira-04-12"
     },
     {
       "chave_unica": "HASH-6f74e495e17d",
