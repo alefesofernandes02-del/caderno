@@ -1,76 +1,11 @@
 {
-  "atualizado_em": "2026-12-09T17:06:40-03:00",
+  "atualizado_em": "2026-12-10T08:32:01-03:00",
   "status_fontes": {
     "CGIBS": {
-      "estado": "ok",
-      "verificado_em": "2026-12-09T17:06:40-03:00"
+      "estado": "indisponivel",
+      "verificado_em": "2026-12-10T08:32:01-03:00",
+      "motivo": "URLError: <urlopen error timed out>"
     }
   },
-  "itens": [
-    {
-      "chave_unica": "HASH-6f74e495e17d",
-      "titulo": "Programa de conformidade para 2027 reconhece boa-fé do contribuinte na transição da reforma tributária",
-      "categoria": "Reforma CBS/IBS",
-      "selo": "NORMA",
-      "data_evento": "2026-12-02",
-      "data_incerta": false,
-      "data_coleta": "2026-12-09",
-      "superada": false,
-      "fonte": "CGIBS",
-      "fontes_secundarias": [],
-      "url": "https://cgibs.gov.br/programa-de-conformidade-reconhece-boa-fe-do-contribuinte-na-transicao-da-reforma-tributaria"
-    },
-    {
-      "chave_unica": "HASH-aba98f74a1e7",
-      "titulo": "Editais de Chamamento Público",
-      "categoria": "Reforma CBS/IBS",
-      "selo": "NORMA",
-      "data_evento": null,
-      "data_incerta": true,
-      "data_coleta": "2026-12-09",
-      "superada": false,
-      "fonte": "CGIBS",
-      "fontes_secundarias": [],
-      "url": "https://cgibs.gov.br/editais-de-chamamento-publico"
-    },
-    {
-      "chave_unica": "HASH-fb880fed00d4",
-      "titulo": "Na 7ª edição da ACONCARF Itinerante, CGIBS debate contencioso do IBS e da CBS no contexto da reforma tributária",
-      "categoria": "Reforma CBS/IBS",
-      "selo": "NORMA",
-      "data_evento": null,
-      "data_incerta": true,
-      "data_coleta": "2026-12-09",
-      "superada": false,
-      "fonte": "CGIBS",
-      "fontes_secundarias": [],
-      "url": "https://cgibs.gov.br/cgibs-debate-contencioso-do-ibs-e-cbs-durante-7-edicao-da-aconcarf-itinerante"
-    },
-    {
-      "chave_unica": "HASH-98c343f5f4c2",
-      "titulo": "RFB e CGIBS prorrogam prazo para opção de cooperativas pelo regime específico do IBS e da CBS",
-      "categoria": "Reforma CBS/IBS",
-      "selo": "NORMA",
-      "data_evento": null,
-      "data_incerta": true,
-      "data_coleta": "2026-12-09",
-      "superada": false,
-      "fonte": "CGIBS",
-      "fontes_secundarias": [],
-      "url": "https://cgibs.gov.br/rfb-e-cgibs-prorrogam-ate-15-de-dezembro-prazo-para-opcao-de-cooperativas-pelo-regime-especifico-do-i"
-    },
-    {
-      "chave_unica": "HASH-cee132f299eb",
-      "titulo": "Ambiente de produção (beta) da DeRE passa a receber os eventos mensais nesta sexta-feira, 04 de dezembro",
-      "categoria": "Reforma CBS/IBS",
-      "selo": "NORMA",
-      "data_evento": null,
-      "data_incerta": true,
-      "data_coleta": "2026-12-09",
-      "superada": false,
-      "fonte": "CGIBS",
-      "fontes_secundarias": [],
-      "url": "https://cgibs.gov.br/ambiente-de-producao-beta-da-dere-passa-a-receber-os-eventos-mensais-nesta-sexta-feira-04-12"
-    }
-  ]
+  "itens": []
 }
