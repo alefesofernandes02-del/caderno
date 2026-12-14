@@ -1,11 +1,76 @@
 {
-  "atualizado_em": "2026-12-14T12:00:16-03:00",
+  "atualizado_em": "2026-12-14T12:27:49-03:00",
   "status_fontes": {
     "CGIBS": {
-      "estado": "indisponivel",
-      "verificado_em": "2026-12-14T12:00:16-03:00",
-      "motivo": "URLError: <urlopen error timed out>"
+      "estado": "ok",
+      "verificado_em": "2026-12-14T12:27:49-03:00"
     }
   },
-  "itens": []
+  "itens": [
+    {
+      "chave_unica": "HASH-d35f8055a88d",
+      "titulo": "Receita Federal e Comitê Gestor do IBS consolidam regras sobre documentos fiscais eletrônicos em Ato único",
+      "categoria": "Reforma CBS/IBS",
+      "selo": "NORMA",
+      "data_evento": "2026-12-14",
+      "data_incerta": false,
+      "data_coleta": "2026-12-14",
+      "superada": false,
+      "fonte": "CGIBS",
+      "fontes_secundarias": [],
+      "url": "https://cgibs.gov.br/receita-federal-e-comite-gestor-do-ibs-consolidam-regras-sobre-documentos-fiscais-eletronicos"
+    },
+    {
+      "chave_unica": "HASH-1b6d32c3c971",
+      "titulo": "CGIBS e Receita Federal disponibilizam nos ambientes da DeRE os códigos de tributação da versão 1.4.0",
+      "categoria": "Reforma CBS/IBS",
+      "selo": "NORMA",
+      "data_evento": "2026-12-10",
+      "data_incerta": false,
+      "data_coleta": "2026-12-14",
+      "superada": false,
+      "fonte": "CGIBS",
+      "fontes_secundarias": [],
+      "url": "https://cgibs.gov.br/cgibs-e-receita-federal-disponibilizam-nos-ambientes-da-dere-os-codigos-de-tributacao-da-versao-1-4-0"
+    },
+    {
+      "chave_unica": "HASH-c0f0fc114cd7",
+      "titulo": "Na 7ª edição da ACONCARF Itinerante, CGIBS debate contencioso do IBS e da CBS no contexto da reforma tributária",
+      "categoria": "Reforma CBS/IBS",
+      "selo": "NORMA",
+      "data_evento": "2026-12-08",
+      "data_incerta": false,
+      "data_coleta": "2026-12-14",
+      "superada": false,
+      "fonte": "CGIBS",
+      "fontes_secundarias": [],
+      "url": "https://cgibs.gov.br/cgibs-debate-contencioso-do-ibs-e-cbs-durante-7-edicao-da-aconcarf-itinerante"
+    },
+    {
+      "chave_unica": "HASH-aba98f74a1e7",
+      "titulo": "Editais de Chamamento Público",
+      "categoria": "Reforma CBS/IBS",
+      "selo": "NORMA",
+      "data_evento": null,
+      "data_incerta": true,
+      "data_coleta": "2026-12-14",
+      "superada": false,
+      "fonte": "CGIBS",
+      "fontes_secundarias": [],
+      "url": "https://cgibs.gov.br/editais-de-chamamento-publico"
+    },
+    {
+      "chave_unica": "HASH-98c343f5f4c2",
+      "titulo": "RFB e CGIBS prorrogam prazo para opção de cooperativas pelo regime específico do IBS e da CBS",
+      "categoria": "Reforma CBS/IBS",
+      "selo": "NORMA",
+      "data_evento": null,
+      "data_incerta": true,
+      "data_coleta": "2026-12-14",
+      "superada": false,
+      "fonte": "CGIBS",
+      "fontes_secundarias": [],
+      "url": "https://cgibs.gov.br/rfb-e-cgibs-prorrogam-ate-15-de-dezembro-prazo-para-opcao-de-cooperativas-pelo-regime-especifico-do-i"
+    }
+  ]
 }
