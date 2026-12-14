@@ -1,12 +1,25 @@
 {
-  "atualizado_em": "2026-12-11T17:17:32-03:00",
+  "atualizado_em": "2026-12-14T08:45:26-03:00",
   "status_fontes": {
     "CGIBS": {
       "estado": "ok",
-      "verificado_em": "2026-12-11T17:17:32-03:00"
+      "verificado_em": "2026-12-14T08:45:26-03:00"
     }
   },
   "itens": [
+    {
+      "chave_unica": "HASH-d35f8055a88d",
+      "titulo": "Receita Federal e Comitê Gestor do IBS consolidam regras sobre documentos fiscais eletrônicos em Ato único",
+      "categoria": "Reforma CBS/IBS",
+      "selo": "NORMA",
+      "data_evento": "2026-12-14",
+      "data_incerta": false,
+      "data_coleta": "2026-12-14",
+      "superada": false,
+      "fonte": "CGIBS",
+      "fontes_secundarias": [],
+      "url": "https://cgibs.gov.br/receita-federal-e-comite-gestor-do-ibs-consolidam-regras-sobre-documentos-fiscais-eletronicos"
+    },
     {
       "chave_unica": "HASH-1b6d32c3c971",
       "titulo": "CGIBS e Receita Federal disponibilizam nos ambientes da DeRE os códigos de tributação da versão 1.4.0",
@@ -14,7 +27,7 @@
       "selo": "NORMA",
       "data_evento": "2026-12-10",
       "data_incerta": false,
-      "data_coleta": "2026-12-11",
+      "data_coleta": "2026-12-14",
       "superada": false,
       "fonte": "CGIBS",
       "fontes_secundarias": [],
@@ -27,7 +40,7 @@
       "selo": "NORMA",
       "data_evento": "2026-12-08",
       "data_incerta": false,
-      "data_coleta": "2026-12-11",
+      "data_coleta": "2026-12-14",
       "superada": false,
       "fonte": "CGIBS",
       "fontes_secundarias": [],
@@ -40,24 +53,11 @@
       "selo": "NORMA",
       "data_evento": "2026-12-04",
       "data_incerta": false,
-      "data_coleta": "2026-12-11",
+      "data_coleta": "2026-12-14",
       "superada": false,
       "fonte": "CGIBS",
       "fontes_secundarias": [],
       "url": "https://cgibs.gov.br/rfb-e-cgibs-prorrogam-ate-15-de-dezembro-prazo-para-opcao-de-cooperativas-pelo-regime-especifico-do-i"
-    },
-    {
-      "chave_unica": "HASH-6f74e495e17d",
-      "titulo": "Programa de conformidade para 2027 reconhece boa-fé do contribuinte na transição da reforma tributária",
-      "categoria": "Reforma CBS/IBS",
-      "selo": "NORMA",
-      "data_evento": "2026-12-02",
-      "data_incerta": false,
-      "data_coleta": "2026-12-11",
-      "superada": false,
-      "fonte": "CGIBS",
-      "fontes_secundarias": [],
-      "url": "https://cgibs.gov.br/programa-de-conformidade-reconhece-boa-fe-do-contribuinte-na-transicao-da-reforma-tributaria"
     },
     {
       "chave_unica": "HASH-aba98f74a1e7",
@@ -66,7 +66,7 @@
       "selo": "NORMA",
       "data_evento": null,
       "data_incerta": true,
-      "data_coleta": "2026-12-11",
+      "data_coleta": "2026-12-14",
       "superada": false,
       "fonte": "CGIBS",
       "fontes_secundarias": [],
