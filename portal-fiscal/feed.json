@@ -1,9 +1,9 @@
 {
-  "atualizado_em": "2026-12-14T17:10:33-03:00",
+  "atualizado_em": "2026-12-15T08:28:58-03:00",
   "status_fontes": {
     "CGIBS": {
       "estado": "ok",
-      "verificado_em": "2026-12-14T17:10:33-03:00"
+      "verificado_em": "2026-12-15T08:28:58-03:00"
     }
   },
   "itens": [
@@ -14,7 +14,7 @@
       "selo": "NORMA",
       "data_evento": "2026-12-14",
       "data_incerta": false,
-      "data_coleta": "2026-12-14",
+      "data_coleta": "2026-12-15",
       "superada": false,
       "fonte": "CGIBS",
       "fontes_secundarias": [],
@@ -27,7 +27,7 @@
       "selo": "NORMA",
       "data_evento": "2026-12-10",
       "data_incerta": false,
-      "data_coleta": "2026-12-14",
+      "data_coleta": "2026-12-15",
       "superada": false,
       "fonte": "CGIBS",
       "fontes_secundarias": [],
@@ -40,7 +40,7 @@
       "selo": "NORMA",
       "data_evento": "2026-12-08",
       "data_incerta": false,
-      "data_coleta": "2026-12-14",
+      "data_coleta": "2026-12-15",
       "superada": false,
       "fonte": "CGIBS",
       "fontes_secundarias": [],
@@ -53,7 +53,7 @@
       "selo": "NORMA",
       "data_evento": "2026-12-04",
       "data_incerta": false,
-      "data_coleta": "2026-12-14",
+      "data_coleta": "2026-12-15",
       "superada": false,
       "fonte": "CGIBS",
       "fontes_secundarias": [],
@@ -66,7 +66,7 @@
       "selo": "NORMA",
       "data_evento": null,
       "data_incerta": true,
-      "data_coleta": "2026-12-14",
+      "data_coleta": "2026-12-15",
       "superada": false,
       "fonte": "CGIBS",
       "fontes_secundarias": [],
