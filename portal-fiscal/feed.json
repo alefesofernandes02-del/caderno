@@ -1,9 +1,9 @@
 {
-  "atualizado_em": "2026-12-16T10:59:49-03:00",
+  "atualizado_em": "2026-12-16T11:19:19-03:00",
   "status_fontes": {
     "CGIBS": {
       "estado": "ok",
-      "verificado_em": "2026-12-16T10:59:49-03:00"
+      "verificado_em": "2026-12-16T11:19:19-03:00"
     }
   },
   "itens": [
@@ -47,19 +47,6 @@
       "url": "https://cgibs.gov.br/cgibs-e-receita-federal-disponibilizam-nos-ambientes-da-dere-os-codigos-de-tributacao-da-versao-1-4-0"
     },
     {
-      "chave_unica": "HASH-c0f0fc114cd7",
-      "titulo": "Na 7ª edição da ACONCARF Itinerante, CGIBS debate contencioso do IBS e da CBS no contexto da reforma tributária",
-      "categoria": "Reforma CBS/IBS",
-      "selo": "NORMA",
-      "data_evento": "2026-12-08",
-      "data_incerta": false,
-      "data_coleta": "2026-12-16",
-      "superada": false,
-      "fonte": "CGIBS",
-      "fontes_secundarias": [],
-      "url": "https://cgibs.gov.br/cgibs-debate-contencioso-do-ibs-e-cbs-durante-7-edicao-da-aconcarf-itinerante"
-    },
-    {
       "chave_unica": "HASH-aba98f74a1e7",
       "titulo": "Editais de Chamamento Público",
       "categoria": "Reforma CBS/IBS",
@@ -71,6 +58,19 @@
       "fonte": "CGIBS",
       "fontes_secundarias": [],
       "url": "https://cgibs.gov.br/editais-de-chamamento-publico"
+    },
+    {
+      "chave_unica": "HASH-fb880fed00d4",
+      "titulo": "Na 7ª edição da ACONCARF Itinerante, CGIBS debate contencioso do IBS e da CBS no contexto da reforma tributária",
+      "categoria": "Reforma CBS/IBS",
+      "selo": "NORMA",
+      "data_evento": null,
+      "data_incerta": true,
+      "data_coleta": "2026-12-16",
+      "superada": false,
+      "fonte": "CGIBS",
+      "fontes_secundarias": [],
+      "url": "https://cgibs.gov.br/cgibs-debate-contencioso-do-ibs-e-cbs-durante-7-edicao-da-aconcarf-itinerante"
     }
   ]
 }
