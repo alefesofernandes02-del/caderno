@@ -1,9 +1,9 @@
 {
-  "atualizado_em": "2026-12-17T16:35:04-03:00",
+  "atualizado_em": "2026-12-18T07:32:50-03:00",
   "status_fontes": {
     "CGIBS": {
       "estado": "ok",
-      "verificado_em": "2026-12-17T16:35:04-03:00"
+      "verificado_em": "2026-12-18T07:32:50-03:00"
     }
   },
   "itens": [
@@ -14,7 +14,7 @@
       "selo": "NORMA",
       "data_evento": "2026-12-16",
       "data_incerta": false,
-      "data_coleta": "2026-12-17",
+      "data_coleta": "2026-12-18",
       "superada": false,
       "fonte": "CGIBS",
       "fontes_secundarias": [],
@@ -27,7 +27,7 @@
       "selo": "NORMA",
       "data_evento": "2026-12-15",
       "data_incerta": false,
-      "data_coleta": "2026-12-17",
+      "data_coleta": "2026-12-18",
       "superada": false,
       "fonte": "CGIBS",
       "fontes_secundarias": [],
@@ -40,11 +40,24 @@
       "selo": "NORMA",
       "data_evento": "2026-12-14",
       "data_incerta": false,
-      "data_coleta": "2026-12-17",
+      "data_coleta": "2026-12-18",
       "superada": false,
       "fonte": "CGIBS",
       "fontes_secundarias": [],
       "url": "https://cgibs.gov.br/receita-federal-e-comite-gestor-do-ibs-consolidam-regras-sobre-documentos-fiscais-eletronicos"
+    },
+    {
+      "chave_unica": "HASH-1b6d32c3c971",
+      "titulo": "CGIBS e Receita Federal disponibilizam nos ambientes da DeRE os códigos de tributação da versão 1.4.0",
+      "categoria": "Reforma CBS/IBS",
+      "selo": "NORMA",
+      "data_evento": "2026-12-10",
+      "data_incerta": false,
+      "data_coleta": "2026-12-18",
+      "superada": false,
+      "fonte": "CGIBS",
+      "fontes_secundarias": [],
+      "url": "https://cgibs.gov.br/cgibs-e-receita-federal-disponibilizam-nos-ambientes-da-dere-os-codigos-de-tributacao-da-versao-1-4-0"
     },
     {
       "chave_unica": "HASH-aba98f74a1e7",
@@ -53,24 +66,11 @@
       "selo": "NORMA",
       "data_evento": null,
       "data_incerta": true,
-      "data_coleta": "2026-12-17",
+      "data_coleta": "2026-12-18",
       "superada": false,
       "fonte": "CGIBS",
       "fontes_secundarias": [],
       "url": "https://cgibs.gov.br/editais-de-chamamento-publico"
-    },
-    {
-      "chave_unica": "HASH-f1cfb3f718e4",
-      "titulo": "CGIBS e Receita Federal disponibilizam nos ambientes da DeRE os códigos de tributação da versão 1.4.0",
-      "categoria": "Reforma CBS/IBS",
-      "selo": "NORMA",
-      "data_evento": null,
-      "data_incerta": true,
-      "data_coleta": "2026-12-17",
-      "superada": false,
-      "fonte": "CGIBS",
-      "fontes_secundarias": [],
-      "url": "https://cgibs.gov.br/cgibs-e-receita-federal-disponibilizam-nos-ambientes-da-dere-os-codigos-de-tributacao-da-versao-1-4-0"
     }
   ]
 }
