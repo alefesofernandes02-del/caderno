@@ -1,12 +1,25 @@
 {
-  "atualizado_em": "2026-12-22T16:40:35-03:00",
+  "atualizado_em": "2026-12-23T07:38:26-03:00",
   "status_fontes": {
     "CGIBS": {
       "estado": "ok",
-      "verificado_em": "2026-12-22T16:40:35-03:00"
+      "verificado_em": "2026-12-23T07:38:26-03:00"
     }
   },
   "itens": [
+    {
+      "chave_unica": "HASH-5b82f7e42a2a",
+      "titulo": "Comitê Gestor do IBS publica portaria e instala Comissão de Ética formada por Conselheiros e Servidores",
+      "categoria": "Reforma CBS/IBS",
+      "selo": "NORMA",
+      "data_evento": "2026-12-22",
+      "data_incerta": false,
+      "data_coleta": "2026-12-23",
+      "superada": false,
+      "fonte": "CGIBS",
+      "fontes_secundarias": [],
+      "url": "https://cgibs.gov.br/comite-gestor-do-ibs-publica-portaria-e-instala-comissao-de-etica-formada-por-conselheiros"
+    },
     {
       "chave_unica": "HASH-a702dba4b4ed",
       "titulo": "Comitê Gestor do IBS, Ministério da Fazenda e AGU preparam acordo para adiamento da Reforma Tributária",
@@ -14,7 +27,7 @@
       "selo": "NORMA",
       "data_evento": "2026-12-19",
       "data_incerta": false,
-      "data_coleta": "2026-12-22",
+      "data_coleta": "2026-12-23",
       "superada": false,
       "fonte": "CGIBS",
       "fontes_secundarias": [],
@@ -27,7 +40,7 @@
       "selo": "NORMA",
       "data_evento": "2026-12-16",
       "data_incerta": false,
-      "data_coleta": "2026-12-22",
+      "data_coleta": "2026-12-23",
       "superada": false,
       "fonte": "CGIBS",
       "fontes_secundarias": [],
@@ -40,24 +53,11 @@
       "selo": "NORMA",
       "data_evento": "2026-12-15",
       "data_incerta": false,
-      "data_coleta": "2026-12-22",
+      "data_coleta": "2026-12-23",
       "superada": false,
       "fonte": "CGIBS",
       "fontes_secundarias": [],
       "url": "https://cgibs.gov.br/cgibs-e-receita-federal-informam-ajuste-temporario-no-retorno-do-fechamento-mensal-da-dere"
-    },
-    {
-      "chave_unica": "HASH-d35f8055a88d",
-      "titulo": "Receita Federal e Comitê Gestor do IBS consolidam regras sobre documentos fiscais eletrônicos em Ato único",
-      "categoria": "Reforma CBS/IBS",
-      "selo": "NORMA",
-      "data_evento": "2026-12-14",
-      "data_incerta": false,
-      "data_coleta": "2026-12-22",
-      "superada": false,
-      "fonte": "CGIBS",
-      "fontes_secundarias": [],
-      "url": "https://cgibs.gov.br/receita-federal-e-comite-gestor-do-ibs-consolidam-regras-sobre-documentos-fiscais-eletronicos"
     },
     {
       "chave_unica": "HASH-aba98f74a1e7",
@@ -66,7 +66,7 @@
       "selo": "NORMA",
       "data_evento": null,
       "data_incerta": true,
-      "data_coleta": "2026-12-22",
+      "data_coleta": "2026-12-23",
       "superada": false,
       "fonte": "CGIBS",
       "fontes_secundarias": [],
