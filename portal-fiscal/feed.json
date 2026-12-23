@@ -1,9 +1,9 @@
 {
-  "atualizado_em": "2026-12-23T11:03:42-03:00",
+  "atualizado_em": "2026-12-23T11:21:25-03:00",
   "status_fontes": {
     "CGIBS": {
       "estado": "ok",
-      "verificado_em": "2026-12-23T11:03:42-03:00"
+      "verificado_em": "2026-12-23T11:21:25-03:00"
     }
   },
   "itens": [
@@ -34,6 +34,19 @@
       "url": "https://cgibs.gov.br/mni"
     },
     {
+      "chave_unica": "HASH-4ab7bee851d7",
+      "titulo": "Receita Federal e Comitê Gestor ampliam prazo para pagar CBS e IBS de janeiro a outubro de 2027",
+      "categoria": "Reforma CBS/IBS",
+      "selo": "NORMA",
+      "data_evento": "2026-12-16",
+      "data_incerta": false,
+      "data_coleta": "2026-12-23",
+      "superada": false,
+      "fonte": "CGIBS",
+      "fontes_secundarias": [],
+      "url": "https://cgibs.gov.br/receita-federal-e-comite-gestor-ampliam-prazo-para-pagar-cbs-e-ibs-de-janeiro-a-outubro-de-2027"
+    },
+    {
       "chave_unica": "HASH-8f66a3ecdab3",
       "titulo": "Comitê Gestor e Receita Federal informam ajuste temporário no retorno do Fechamento Mensal da DeRE",
       "categoria": "Reforma CBS/IBS",
@@ -58,19 +71,6 @@
       "fonte": "CGIBS",
       "fontes_secundarias": [],
       "url": "https://cgibs.gov.br/editais-de-chamamento-publico"
-    },
-    {
-      "chave_unica": "HASH-4715da9dd593",
-      "titulo": "Receita Federal e Comitê Gestor ampliam prazo para pagar CBS e IBS de janeiro a outubro de 2027",
-      "categoria": "Reforma CBS/IBS",
-      "selo": "NORMA",
-      "data_evento": null,
-      "data_incerta": true,
-      "data_coleta": "2026-12-23",
-      "superada": false,
-      "fonte": "CGIBS",
-      "fontes_secundarias": [],
-      "url": "https://cgibs.gov.br/receita-federal-e-comite-gestor-ampliam-prazo-para-pagar-cbs-e-ibs-de-janeiro-a-outubro-de-2027"
     }
   ]
 }
