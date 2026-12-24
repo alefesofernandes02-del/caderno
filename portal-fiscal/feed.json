@@ -1,12 +1,25 @@
 {
-  "atualizado_em": "2026-12-23T16:38:59-03:00",
+  "atualizado_em": "2026-12-24T07:42:33-03:00",
   "status_fontes": {
     "CGIBS": {
       "estado": "ok",
-      "verificado_em": "2026-12-23T16:38:59-03:00"
+      "verificado_em": "2026-12-24T07:42:33-03:00"
     }
   },
   "itens": [
+    {
+      "chave_unica": "HASH-995ed28636a7",
+      "titulo": "Comitê Gestor do IBS e Receita Federal emitem comunicado conjunto sobre adiamento da Reforma Tributária",
+      "categoria": "Reforma CBS/IBS",
+      "selo": "NORMA",
+      "data_evento": "2026-12-23",
+      "data_incerta": false,
+      "data_coleta": "2026-12-24",
+      "superada": false,
+      "fonte": "CGIBS",
+      "fontes_secundarias": [],
+      "url": "https://cgibs.gov.br/comite-gestor-do-ibs-e-receita-federal-emitem-comunicado-conjunto-sobre-adiamento-da-reforma-tributaria"
+    },
     {
       "chave_unica": "HASH-5b82f7e42a2a",
       "titulo": "Comitê Gestor do IBS publica portaria e instala Comissão de Ética formada por Conselheiros e Servidores",
@@ -14,7 +27,7 @@
       "selo": "NORMA",
       "data_evento": "2026-12-22",
       "data_incerta": false,
-      "data_coleta": "2026-12-23",
+      "data_coleta": "2026-12-24",
       "superada": false,
       "fonte": "CGIBS",
       "fontes_secundarias": [],
@@ -27,7 +40,7 @@
       "selo": "NORMA",
       "data_evento": "2026-12-19",
       "data_incerta": false,
-      "data_coleta": "2026-12-23",
+      "data_coleta": "2026-12-24",
       "superada": false,
       "fonte": "CGIBS",
       "fontes_secundarias": [],
@@ -40,7 +53,7 @@
       "selo": "NORMA",
       "data_evento": "2026-12-16",
       "data_incerta": false,
-      "data_coleta": "2026-12-23",
+      "data_coleta": "2026-12-24",
       "superada": false,
       "fonte": "CGIBS",
       "fontes_secundarias": [],
@@ -53,24 +66,11 @@
       "selo": "NORMA",
       "data_evento": null,
       "data_incerta": true,
-      "data_coleta": "2026-12-23",
+      "data_coleta": "2026-12-24",
       "superada": false,
       "fonte": "CGIBS",
       "fontes_secundarias": [],
       "url": "https://cgibs.gov.br/editais-de-chamamento-publico"
-    },
-    {
-      "chave_unica": "HASH-3a31d402a4fe",
-      "titulo": "Comitê Gestor e Receita Federal informam ajuste temporário no retorno do Fechamento Mensal da DeRE",
-      "categoria": "Reforma CBS/IBS",
-      "selo": "NORMA",
-      "data_evento": null,
-      "data_incerta": true,
-      "data_coleta": "2026-12-23",
-      "superada": false,
-      "fonte": "CGIBS",
-      "fontes_secundarias": [],
-      "url": "https://cgibs.gov.br/cgibs-e-receita-federal-informam-ajuste-temporario-no-retorno-do-fechamento-mensal-da-dere"
     }
   ]
 }
