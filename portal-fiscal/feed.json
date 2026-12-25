@@ -1,9 +1,9 @@
 {
-  "atualizado_em": "2026-12-25T16:17:16-03:00",
+  "atualizado_em": "2026-12-25T16:24:27-03:00",
   "status_fontes": {
     "CGIBS": {
       "estado": "ok",
-      "verificado_em": "2026-12-25T16:17:16-03:00"
+      "verificado_em": "2026-12-25T16:24:27-03:00"
     }
   },
   "itens": [
@@ -34,19 +34,6 @@
       "url": "https://cgibs.gov.br/comite-gestor-do-ibs-publica-portaria-e-instala-comissao-de-etica-formada-por-conselheiros"
     },
     {
-      "chave_unica": "HASH-a702dba4b4ed",
-      "titulo": "Comitê Gestor do IBS, Ministério da Fazenda e AGU preparam acordo para adiamento da Reforma Tributária",
-      "categoria": "Reforma CBS/IBS",
-      "selo": "NORMA",
-      "data_evento": "2026-12-19",
-      "data_incerta": false,
-      "data_coleta": "2026-12-25",
-      "superada": false,
-      "fonte": "CGIBS",
-      "fontes_secundarias": [],
-      "url": "https://cgibs.gov.br/mni"
-    },
-    {
       "chave_unica": "HASH-4ab7bee851d7",
       "titulo": "Receita Federal e Comitê Gestor ampliam prazo para pagar CBS e IBS de janeiro a outubro de 2027",
       "categoria": "Reforma CBS/IBS",
@@ -71,6 +58,19 @@
       "fonte": "CGIBS",
       "fontes_secundarias": [],
       "url": "https://cgibs.gov.br/editais-de-chamamento-publico"
+    },
+    {
+      "chave_unica": "HASH-ddaf00ba05b5",
+      "titulo": "Comitê Gestor do IBS, Ministério da Fazenda e AGU preparam acordo para adiamento da Reforma Tributária",
+      "categoria": "Reforma CBS/IBS",
+      "selo": "NORMA",
+      "data_evento": null,
+      "data_incerta": true,
+      "data_coleta": "2026-12-25",
+      "superada": false,
+      "fonte": "CGIBS",
+      "fontes_secundarias": [],
+      "url": "https://cgibs.gov.br/mni"
     }
   ]
 }
