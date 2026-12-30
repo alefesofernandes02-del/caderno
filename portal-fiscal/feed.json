@@ -1,12 +1,38 @@
 {
-  "atualizado_em": "2026-12-30T14:24:50-03:00",
+  "atualizado_em": "2026-12-30T17:12:38-03:00",
   "status_fontes": {
     "CGIBS": {
       "estado": "ok",
-      "verificado_em": "2026-12-30T14:24:50-03:00"
+      "verificado_em": "2026-12-30T17:12:38-03:00"
     }
   },
   "itens": [
+    {
+      "chave_unica": "HASH-fdeaaef90537",
+      "titulo": "Receita Federal e Comitê Gestor do IBS anunciam implementação gradual do split payment a partir de 2027",
+      "categoria": "Reforma CBS/IBS",
+      "selo": "NORMA",
+      "data_evento": "2026-12-30",
+      "data_incerta": false,
+      "data_coleta": "2026-12-30",
+      "superada": false,
+      "fonte": "CGIBS",
+      "fontes_secundarias": [],
+      "url": "https://cgibs.gov.br/receita-federal-e-comite-gestor-do-ibs-anunciam-implementacao-gradual-do-split-payment-a-partir-de-2027"
+    },
+    {
+      "chave_unica": "HASH-adfc7a5e4473",
+      "titulo": "Receita Federal e CGIBS prorrogam programa que protege e orienta contribuintes na adaptação à Reforma",
+      "categoria": "Reforma CBS/IBS",
+      "selo": "NORMA",
+      "data_evento": "2026-12-30",
+      "data_incerta": false,
+      "data_coleta": "2026-12-30",
+      "superada": false,
+      "fonte": "CGIBS",
+      "fontes_secundarias": [],
+      "url": "https://cgibs.gov.br/receita-federal-e-comite-gestor-prorrogam-programa-que-protege-e-orienta-contribuintes-na-adaptacao-a-reforma-tributaria"
+    },
     {
       "chave_unica": "HASH-995ed28636a7",
       "titulo": "Comitê Gestor do IBS e Receita Federal emitem comunicado conjunto sobre adiamento da Reforma Tributária",
@@ -32,32 +58,6 @@
       "fonte": "CGIBS",
       "fontes_secundarias": [],
       "url": "https://cgibs.gov.br/comite-gestor-do-ibs-publica-portaria-e-instala-comissao-de-etica-formada-por-conselheiros"
-    },
-    {
-      "chave_unica": "HASH-a702dba4b4ed",
-      "titulo": "Comitê Gestor do IBS, Ministério da Fazenda e AGU preparam acordo para adiamento da Reforma Tributária",
-      "categoria": "Reforma CBS/IBS",
-      "selo": "NORMA",
-      "data_evento": "2026-12-19",
-      "data_incerta": false,
-      "data_coleta": "2026-12-30",
-      "superada": false,
-      "fonte": "CGIBS",
-      "fontes_secundarias": [],
-      "url": "https://cgibs.gov.br/mni"
-    },
-    {
-      "chave_unica": "HASH-4ab7bee851d7",
-      "titulo": "Receita Federal e Comitê Gestor ampliam prazo para pagar CBS e IBS de janeiro a outubro de 2027",
-      "categoria": "Reforma CBS/IBS",
-      "selo": "NORMA",
-      "data_evento": "2026-12-16",
-      "data_incerta": false,
-      "data_coleta": "2026-12-30",
-      "superada": false,
-      "fonte": "CGIBS",
-      "fontes_secundarias": [],
-      "url": "https://cgibs.gov.br/receita-federal-e-comite-gestor-ampliam-prazo-para-pagar-cbs-e-ibs-de-janeiro-a-outubro-de-2027"
     },
     {
       "chave_unica": "HASH-aba98f74a1e7",
