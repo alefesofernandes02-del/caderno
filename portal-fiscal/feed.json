@@ -1,76 +1,11 @@
 {
-  "atualizado_em": "2027-01-01T14:53:17-03:00",
+  "atualizado_em": "2027-01-01T17:50:24-03:00",
   "status_fontes": {
     "CGIBS": {
-      "estado": "ok",
-      "verificado_em": "2027-01-01T14:53:17-03:00"
+      "estado": "indisponivel",
+      "verificado_em": "2027-01-01T17:50:24-03:00",
+      "motivo": "URLError: <urlopen error timed out>"
     }
   },
-  "itens": [
-    {
-      "chave_unica": "HASH-27378bf55bb6",
-      "titulo": "Produção (beta) recebe os eventos transacionais em 01/01, e documentação técnica chega à versão 1.4.1",
-      "categoria": "Reforma CBS/IBS",
-      "selo": "NORMA",
-      "data_evento": "2026-12-31",
-      "data_incerta": false,
-      "data_coleta": "2027-01-01",
-      "superada": false,
-      "fonte": "CGIBS",
-      "fontes_secundarias": [],
-      "url": "https://cgibs.gov.br/dere-producao-beta-recebe-os-eventos-transacionais-em-1-de-janeiro-e-documentacao-tecnica-chega-a-versao-1-4-1"
-    },
-    {
-      "chave_unica": "HASH-6b49966380a1",
-      "titulo": "Brasil instala comitê que vai unificar a interpretação dos novos tributos em todo o país com a chegada da Reforma",
-      "categoria": "Reforma CBS/IBS",
-      "selo": "NORMA",
-      "data_evento": "2026-12-31",
-      "data_incerta": false,
-      "data_coleta": "2027-01-01",
-      "superada": false,
-      "fonte": "CGIBS",
-      "fontes_secundarias": [],
-      "url": "https://cgibs.gov.br/brasil-instala-comite-que-vai-unificar-a-interpretacao-dos-novos-tributos-em-todo-o-pais-na-reforma"
-    },
-    {
-      "chave_unica": "HASH-fdeaaef90537",
-      "titulo": "Receita Federal e Comitê Gestor do IBS anunciam implementação gradual do split payment a partir de 2027",
-      "categoria": "Reforma CBS/IBS",
-      "selo": "NORMA",
-      "data_evento": "2026-12-30",
-      "data_incerta": false,
-      "data_coleta": "2027-01-01",
-      "superada": false,
-      "fonte": "CGIBS",
-      "fontes_secundarias": [],
-      "url": "https://cgibs.gov.br/receita-federal-e-comite-gestor-do-ibs-anunciam-implementacao-gradual-do-split-payment-a-partir-de-2027"
-    },
-    {
-      "chave_unica": "HASH-adfc7a5e4473",
-      "titulo": "Receita Federal e CGIBS prorrogam programa que protege e orienta contribuintes na adaptação à Reforma",
-      "categoria": "Reforma CBS/IBS",
-      "selo": "NORMA",
-      "data_evento": "2026-12-30",
-      "data_incerta": false,
-      "data_coleta": "2027-01-01",
-      "superada": false,
-      "fonte": "CGIBS",
-      "fontes_secundarias": [],
-      "url": "https://cgibs.gov.br/receita-federal-e-comite-gestor-prorrogam-programa-que-protege-e-orienta-contribuintes-na-adaptacao-a-reforma-tributaria"
-    },
-    {
-      "chave_unica": "HASH-aba98f74a1e7",
-      "titulo": "Editais de Chamamento Público",
-      "categoria": "Reforma CBS/IBS",
-      "selo": "NORMA",
-      "data_evento": null,
-      "data_incerta": true,
-      "data_coleta": "2027-01-01",
-      "superada": false,
-      "fonte": "CGIBS",
-      "fontes_secundarias": [],
-      "url": "https://cgibs.gov.br/editais-de-chamamento-publico"
-    }
-  ]
+  "itens": []
 }
